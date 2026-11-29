@@ -164,29 +164,3 @@
     box-shadow: inset 0 0 0 1px var(--primary);
   }
 }
-
-.event-list-item {
-  align-items: flex-start;
-  border-bottom: 1px solid var(--grey-2);
-  color: var(--black);
-  display: flex;
-  padding: var(--spacing-medium) 0;
-  text-decoration: none;
-
-  &:hover,
-  &:focus {
-    background-color: var(--grey-1);
-  }
-}
-
-.event-list-date {
-  color: var(--primary);
-  flex: none;
-  line-height: 1;
-  text-align: center;
-  width: 5rem;
-}
-
-.event-list-body {
-  flex: 1 1 auto;
-}

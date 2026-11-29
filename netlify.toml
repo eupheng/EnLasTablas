@@ -12,7 +12,9 @@
 
 [dev]
   framework = "hugo"
+  command = "yarn start"
   targetPort = 3000
+  port = 8889
 
 [[plugins]]
   package = "netlify-plugin-cypress"
