@@ -6,4 +6,39 @@
   {{ .Content }}
 </div>
 
+{{ partial "event-calendar" . }}
+
+<div class="mw7 center ph3 pb4">
+  <h2 class="f2 b lh-title mb3">All upcoming events</h2>
+
+  {{ $pages := where .Site.RegularPages "Section" "events" }}
+  {{ $upcoming := where $pages "Date" "ge" now }}
+
+  {{ if $upcoming }}
+    <div class="event-list">
+      {{ range $upcoming.ByDate }}
+        <a href="{{ .RelPermalink }}" class="event-list-item">
+          <div class="event-list-date">
+            <span class="f4 b lh-title mb0">{{ .Date.Format "Jan" }}</span>
+            <span class="f2 b lh-title mb0">{{ .Date.Format "2" }}</span>
+          </div>
+          <div class="event-list-body">
+            <h3 class="f4 b lh-title mb1">{{ .Title }}</h3>
+            <p class="mb1">{{ .Date.Format "Monday, January 2, 2006" }}{{ with .Params.time }} &bull; {{ . }}{{ end }}</p>
+            {{ with .Params.location }}<p class="mb1">{{ . }}</p>{{ end }}
+            {{ with .Params.price }}<p class="mb0 primary">{{ . }}</p>{{ end }}
+            {{ with .Description }}<p class="mb0 grey-3 mt1">{{ . }}</p>{{ end }}
+          </div>
+        </a>
+      {{ end }}
+    </div>
+  {{ else }}
+    <p>No events are scheduled right now. Check back soon for upcoming performances and community events.</p>
+  {{ end }}
+
+  <div class="tc mt4">
+    <a href="/contact" class="btn raise">Ask about an event</a>
+  </div>
+</div>
+
 {{ end }}

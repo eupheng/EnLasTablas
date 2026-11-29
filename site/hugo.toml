@@ -8,5 +8,8 @@ title = "En Las Tablas Performing Arts"
 # https://gohugo.io/getting-started/configuration/#toml-configuration
 disableKinds = ["RSS", "taxonomy", "taxonomyTerm"]
 
+# Scheduled events are dated ahead of time and must still be published
+buildFuture = true
+
 [params]
 images = ["img/og-image.jpg"]
