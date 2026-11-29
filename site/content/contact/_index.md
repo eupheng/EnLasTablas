@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-logo: "/img/logo.svg"
+logo: "/img/logo.png"
 contact_entries:
   - heading: Program Director
     text: "Maritza Nazario"

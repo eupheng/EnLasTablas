@@ -1,5 +1,6 @@
 {
-	"name": "",
+	"name": "En Las Tablas Performing Arts",
+	"short_name": "En Las Tablas",
 	"icons": [
 		{
 			"src": "\/img\/android-chrome-192x192.png",
@@ -12,6 +13,7 @@
 			"type": "image\/png"
 		}
 	],
-	"theme_color": "#ffffff",
+	"theme_color": "#7b1fa2",
+	"background_color": "#ffffff",
 	"display": "standalone"
 }
