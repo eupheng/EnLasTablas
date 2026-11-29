@@ -1,6 +1,7 @@
 [build.environment]
   NETLIFY_USE_YARN = "true"
   YARN_VERSION = "1.22.17"
+  NODE_VERSION = "20"
 
 [build]
   command = "yarn build"
@@ -11,7 +12,9 @@
 
 [dev]
   framework = "hugo"
+  command = "yarn start"
   targetPort = 3000
+  port = 8889
 
 [[plugins]]
   package = "netlify-plugin-cypress"

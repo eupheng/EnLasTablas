@@ -2,6 +2,8 @@
 
 import "./css/main.scss";
 
+import initCalendars from "./js/calendar";
+
 const mobileMenu = document.querySelector("[data-mobile-menu]");
 const nav = document.querySelector("[data-nav]");
 
@@ -9,7 +11,11 @@ function toggleMobileMenu() {
   nav.classList.toggle("menu-open");
 }
 
-mobileMenu.addEventListener("click", toggleMobileMenu);
+if (mobileMenu) {
+  mobileMenu.addEventListener("click", toggleMobileMenu);
+}
+
+initCalendars();
 
 // Say hello
 // eslint-disable-next-line no-console

@@ -1,0 +1,36 @@
+{{ define "main" }}
+
+{{ partial "jumbotron" (dict "imageUrl" (.Params.image | default "/img/IMG_4872-scaled.jpg") "title" .Title "subtitle" (.Date.Format "Monday, January 2, 2006")) }}
+
+<div class="mw7 center ph3 pv4">
+
+  <div class="flex-ns flex-wrap mb4">
+    {{ with .Params.time }}
+      <div class="w-50-ns ph2-ns mb3">
+        <h2 class="f5 b lh-title mb1 primary">Time</h2>
+        <p class="mb0">{{ . }}</p>
+      </div>
+    {{ end }}
+    {{ with .Params.location }}
+      <div class="w-50-ns ph2-ns mb3">
+        <h2 class="f5 b lh-title mb1 primary">Location</h2>
+        <p class="mb0">{{ . }}</p>
+      </div>
+    {{ end }}
+    {{ with .Params.price }}
+      <div class="w-50-ns ph2-ns mb3">
+        <h2 class="f5 b lh-title mb1 primary">Cost</h2>
+        <p class="mb0">{{ . }}</p>
+      </div>
+    {{ end }}
+  </div>
+
+  {{ .Content }}
+
+  <div class="tc mt4">
+    <a href="/events" class="btn raise">Back to events</a>
+  </div>
+
+</div>
+
+{{ end }}

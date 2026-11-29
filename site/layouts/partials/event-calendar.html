@@ -1,0 +1,60 @@
+{{ $events := slice }}
+{{ range where .Site.RegularPages "Section" "events" }}
+  {{ $events = $events | append (dict
+    "title" .Title
+    "date" (.Date.Format "2006-01-02")
+    "label" (.Date.Format "Monday, January 2, 2006")
+    "time" (.Params.time | default "")
+    "location" (.Params.location | default "")
+    "price" (.Params.price | default "")
+    "description" (.Params.description | default "")
+    "image" (.Params.image | default "")
+    "url" .RelPermalink
+  ) }}
+{{ end }}
+{{ $events = sort $events "date" }}
+
+<div class="calendar" data-calendar>
+  <div class="calendar-header">
+    <button type="button" class="calendar-nav" data-calendar-prev aria-label="Previous month">&larr;</button>
+    <h3 class="calendar-month f3 b lh-title mb0" data-calendar-title>Events</h3>
+    <button type="button" class="calendar-nav" data-calendar-next aria-label="Next month">&rarr;</button>
+  </div>
+
+  <div class="calendar-toolbar">
+    <button type="button" class="calendar-today" data-calendar-today>Today</button>
+    <p class="calendar-legend mb0"><span class="calendar-dot"></span> Scheduled event</p>
+  </div>
+
+  <div class="calendar-grid" data-calendar-grid>
+    <div class="calendar-weekdays">
+      <span class="calendar-weekday">Sun</span>
+      <span class="calendar-weekday">Mon</span>
+      <span class="calendar-weekday">Tue</span>
+      <span class="calendar-weekday">Wed</span>
+      <span class="calendar-weekday">Thu</span>
+      <span class="calendar-weekday">Fri</span>
+      <span class="calendar-weekday">Sat</span>
+    </div>
+    <div class="calendar-days" data-calendar-days></div>
+  </div>
+
+  <div class="calendar-agenda">
+    <h4 class="f4 b lh-title mt4 mb2" data-calendar-agenda-title>Event schedule</h4>
+    <div data-calendar-agenda></div>
+  </div>
+
+  <noscript>
+    <div class="calendar-agenda-fallback">
+      {{ range $events }}
+        <a href="{{ .url }}" class="calendar-event">
+          <p class="f5 b lh-title mb1">{{ .title }}</p>
+          <p class="mb1">{{ .label }}{{ with .time }} &bull; {{ . }}{{ end }}</p>
+          {{ with .location }}<p class="mb0">{{ . }}</p>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+  </noscript>
+
+  <script type="application/json" data-calendar-events>{{ $events | jsonify | safeJS }}</script>
+</div>
