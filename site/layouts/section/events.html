@@ -1,0 +1,17 @@
+{{ define "main" }}
+
+{{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
+
+<div class="mw7 center ph3 pv4">
+  {{ .Content }}
+</div>
+
+{{ partial "event-calendar" . }}
+
+<div class="mw7 center ph3 pb4">
+  <div class="tc mt4">
+    <a href="/contact" class="btn raise">Ask about an event</a>
+  </div>
+</div>
+
+{{ end }}
