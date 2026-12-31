@@ -10,6 +10,8 @@ import ProductsPreview from "./cms-preview-templates/products";
 import ValuesPreview from "./cms-preview-templates/values";
 import ContactPreview from "./cms-preview-templates/contact";
 import EventsPreview from "./cms-preview-templates/events";
+import EventsPagePreview from "./cms-preview-templates/events-page";
+import SupportPreview from "./cms-preview-templates/support";
 import FooterPreview from "./cms-preview-templates/footer";
 
 CMS.registerPreviewStyle(styles, {raw: true});
@@ -19,5 +21,7 @@ CMS.registerPreviewTemplate("products", ProductsPreview);
 CMS.registerPreviewTemplate("values", ValuesPreview);
 CMS.registerPreviewTemplate("contact", ContactPreview);
 CMS.registerPreviewTemplate("events", EventsPreview);
+CMS.registerPreviewTemplate("events_page", EventsPagePreview);
+CMS.registerPreviewTemplate("support", SupportPreview);
 CMS.registerPreviewTemplate("footer", FooterPreview);
 CMS.init();

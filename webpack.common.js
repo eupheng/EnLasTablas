@@ -71,8 +71,9 @@ module.exports = {
     }),
     new HtmlWebpackPlugin({
       filename: "admin/index.html",
-      template: 'src/cms.html',
-      inject: true,
+      template: "src/cms.html",
+      chunks: ["cms"],
+      inject: "body"
     })
   ]
 };

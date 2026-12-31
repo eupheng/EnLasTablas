@@ -24,16 +24,27 @@ export default class ValuesPreview extends React.Component {
     const image = getAsset(entry.getIn(["data", "image"]));
     const entryValues = entry.getIn(["data", "values"]);
     const values = entryValues ? entryValues.toJS() : [];
+    const board = entry.getIn(["data", "board"]);
+    const boardData = board ? board.toJS() : null;
 
     return <div>
       <Jumbotron image={image} title={entry.getIn(["data", "title"])} />
-      <div className="bg-off-white pv4">
-        <div className="mw7 center ph3 pt4">
-          {values.map(({text, heading, imageUrl}, i) =>
-            <MediaBlock key={i} text={text} heading={heading} imageUrl={imageUrl} reverse={i % 2 === 0} />
-          )}
-        </div>
+      <div className="mw7 center ph3 pt4">
+        {values.map(({text, heading, imageUrl}, i) =>
+          <MediaBlock key={i} text={text} heading={heading} imageUrl={imageUrl} reverse={i % 2 === 0} />
+        )}
       </div>
+      {boardData && boardData.members && boardData.members.length > 0 && <div className="bg-off-white pv4">
+        <div className="mw7 center ph3">
+          <h2 className="f2 b lh-title mb3">{boardData.heading}</h2>
+          <div className="flex-ns flex-wrap mhn2-ns">
+            {boardData.members.map((member, i) => <div className="ph2-ns w-50-ns mb3" key={i}>
+              <h3 className="f4 b lh-title mb1">{member.name}</h3>
+              <p className="mb0">{member.role}</p>
+            </div>)}
+          </div>
+        </div>
+      </div>}
     </div>;
   }
 }

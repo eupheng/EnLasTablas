@@ -9,7 +9,7 @@ intro:
     heading: "Our Classes"
     text: "We provide affordable, high-quality performing arts classes for children, teens, and adults in a welcoming and supportive environment."
 classes:
-    - image: img/beginning_ballet.jpg
+    - image: /img/beginning_ballet.jpg
       category: "Dance"
       audience: "Children"
       title: "Pre-Ballet I & II"
@@ -17,7 +17,7 @@ classes:
       age: "Age: 3-7 Years"
       schedule: "Saturdays"
       price: "$35"
-    - image: img/Break-Dance.jpg
+    - image: /img/Break-Dance.jpg
       category: "Dance"
       audience: "All Ages"
       title: "Break-Dance"
@@ -25,7 +25,7 @@ classes:
       age: ""
       schedule: "Various Days"
       price: "$35"
-    - image: img/hip_hop.jpg
+    - image: /img/hip_hop.jpg
       category: "Dance"
       audience: "All Ages"
       title: "Hip-Hop"
@@ -33,7 +33,7 @@ classes:
       age: ""
       schedule: "Mondays"
       price: "$35"
-    - image: img/beginning_ballet.jpg
+    - image: /img/beginning_ballet.jpg
       category: "Dance"
       audience: "All Ages"
       title: "Beginning Ballet"
@@ -41,7 +41,7 @@ classes:
       age: ""
       schedule: "Saturdays"
       price: "$35"
-    - image: img/Choreography.jpg
+    - image: /img/Choreography.jpg
       category: "Dance"
       audience: "All Ages"
       title: "Choreography I"
@@ -49,7 +49,7 @@ classes:
       age: ""
       schedule: "Wednesdays"
       price: "$35"
-    - image: img/Cheerleading.jpg
+    - image: /img/Cheerleading.jpg
       category: "Spirit"
       audience: "All Ages"
       title: "Cheerleading"

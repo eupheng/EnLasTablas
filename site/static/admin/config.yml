@@ -3,34 +3,28 @@ backend:
   branch: main
 
 media_folder: "site/static/img" # Folder where user uploaded files should go
-public_folder: "img"
+public_folder: "/img"
 
 collections: # A list of collections the CMS should be able to edit
-  - name: "post" # Used in routes, ie.: /admin/collections/:slug/edit
-    label: "Post" # Used in the UI, ie.: "New Post"
-    folder: "site/content/post" # The path to the folder where the documents are stored
-    path: "{{slug}}/index" # Each document is inside a folder with the slug name.
-    create: true # Allow users to create new documents in this collection
-    fields: # The fields each document in this collection have
-      - {label: "Title", name: "title", widget: "string"}
-      - {label: "Publish Date", name: "date", widget: "datetime"}
-      - {label: "Intro Blurb", name: "description", widget: "text"}
-      - {label: "Image", name: "image", widget: "image", required: false}
-      - {label: "Body", name: "body", widget: "markdown"}
   - name: "events"
-    label: "Events"
+    label: "Calendar Events"
+    label_singular: "Event"
+    description: "Add, edit, and remove events shown on the Events calendar."
     folder: "site/content/events"
     path: "{{slug}}"
     create: true
+    delete: true
+    identifier_field: title
+    sortable_fields: ["date", "title"]
     fields:
       - {label: "Title", name: "title", widget: "string"}
-      - {label: "Event Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: "false"}
-      - {label: "Time", name: "time", widget: "string", required: false}
+      - {label: "Event Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false}
+      - {label: "Time", name: "time", widget: "string", required: false, hint: "Example: 6:00 PM"}
       - {label: "Location", name: "location", widget: "string", required: false}
-      - {label: "Cost", name: "price", widget: "string", required: false}
-      - {label: "Intro Blurb", name: "description", widget: "text", required: false}
+      - {label: "Cost", name: "price", widget: "string", required: false, hint: "Example: Free or $10 suggested donation"}
+      - {label: "Summary", name: "description", widget: "text", required: false, hint: "Shown in the calendar agenda."}
       - {label: "Image", name: "image", widget: "image", required: false}
-      - {label: "Body", name: "body", widget: "markdown", required: false}
+      - {label: "Details", name: "body", widget: "markdown", required: false}
   - name: "pages"
     label: "Pages"
     files:
@@ -38,83 +32,193 @@ collections: # A list of collections the CMS should be able to edit
         label: "Home Page"
         name: "home"
         fields:
-          - {label: Title, name: title, widget: string}
-          - {label: Subtitle, name: subtitle, widget: string}
-          - {label: Image, name: image, widget: image}
-          - {label: "Blurb", name: blurb, widget: object, fields: [
-              {label: "Heading", name: "heading", widget: string},
-              {label: "Text", name: "text", widget: "text"}]}
-          - {label: "Intro", name: intro, widget: object, fields: [
-              {label: "Heading", name: "heading", widget: string},
-              {label: "Text", name: "text", widget: "text"}]}
-          - {label: "Products", name: products, widget: list, fields: [
-              {label: "Image", name: "image", widget: "image"},
-              {label: "Text", name: "text", widget: "text"}]}
-          - {label: "Values", name: "values", widget: "object", fields: [
-              {label: "Heading", name: "heading", widget: string},
-              {label: "Text", name: "text", widget: "text"}]}
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Subtitle", name: "subtitle", widget: "string"}
+          - {label: "Hero Image", name: "image", widget: "image"}
+          - label: "Blurb"
+            name: "blurb"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+          - label: "Intro"
+            name: "intro"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+          - label: "Classes"
+            name: "classes"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - {label: "Image", name: "image", widget: "image"}
+              - {label: "Category", name: "category", widget: "string"}
+              - {label: "Audience", name: "audience", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "text", widget: "text"}
+              - {label: "Age", name: "age", widget: "string", required: false}
+              - {label: "Schedule", name: "schedule", widget: "string"}
+              - {label: "Price", name: "price", widget: "string"}
+          - label: "Story Teaser"
+            name: "values"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+      - file: "site/content/values/_index.md"
+        label: "About Page"
+        name: "values"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Header Image", name: "image", widget: "image"}
+          - label: "About Sections"
+            name: "values"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+              - {label: "Image", name: "imageUrl", widget: "image"}
+          - label: "Board of Directors"
+            name: "board"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - label: "Members"
+                name: "members"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - {label: "Name", name: "name", widget: "string"}
+                  - {label: "Role", name: "role", widget: "string"}
+      - file: "site/content/products/_index.md"
+        label: "Classes Page"
+        name: "products"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Header Image", name: "image", widget: "image"}
+          - label: "Intro"
+            name: "intro"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - label: "Blurbs"
+                name: "blurbs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Text", name: "text", widget: "text"}
+          - label: "Main"
+            name: "main"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - label: "Image 1"
+                name: "image1"
+                widget: "object"
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Alt Text", name: "alt", widget: "string"}
+              - label: "Image 2"
+                name: "image2"
+                widget: "object"
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Alt Text", name: "alt", widget: "string"}
+              - label: "Image 3"
+                name: "image3"
+                widget: "object"
+                fields:
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Alt Text", name: "alt", widget: "string"}
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "list"
+            summary: "{{fields.author}}"
+            fields:
+              - {label: "Quote", name: "quote", widget: "text"}
+              - {label: "Author", name: "author", widget: "string"}
+          - {label: "Full Width Image", name: "full_image", widget: "image"}
+          - label: "Pricing"
+            name: "pricing"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - label: "Plans"
+                name: "plans"
+                widget: "list"
+                summary: "{{fields.plan}}"
+                fields:
+                  - {label: "Plan", name: "plan", widget: "string"}
+                  - {label: "Price", name: "price", widget: "string"}
+                  - {label: "Description", name: "description", widget: "string"}
+                  - {label: "Items", name: "items", widget: "list"}
+      - file: "site/content/events/_index.md"
+        label: "Events Page"
+        name: "events_page"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Header Image", name: "image", widget: "image"}
+          - {label: "Body", name: "body", widget: "markdown"}
+      - file: "site/content/support/_index.md"
+        label: "Support Page"
+        name: "support"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Header Image", name: "image", widget: "image"}
+          - {label: "Body", name: "body", widget: "markdown"}
       - file: "site/content/contact/_index.md"
         label: "Contact Page"
         name: "contact"
         fields:
-          - {label: Title, name: title, widget: string}
-          - {label: Logo, name: logo, widget: image}
-          - {label: Body, name: body, widget: markdown}
-          - label: Contact Entries
-            name: contact_entries
-            widget: list
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Logo", name: "logo", widget: "image"}
+          - {label: "Body", name: "body", widget: "markdown"}
+          - label: "Contact Entries"
+            name: "contact_entries"
+            widget: "list"
+            summary: "{{fields.heading}}"
             fields:
-              - label: Heading
-                name: heading
-                widget: string
-              - label: Text
-                name: text
-                widget: text
-      - file: "site/content/products/_index.md"
-        label: "Products Page"
-        name: "products"
-        fields:
-          - {label: Title, name: title, widget: string}
-          - {label: Image, name: image, widget: image}
-          - {label: Intro, name: intro, widget: object, fields: [{label: Heading, name: heading, widget: string}, {label: Description, name: description, widget: text}, {label: Blurbs, name: blurbs, widget: list, fields: [{label: Image, name: image, widget: image}, {label: Text, name: text, widget: text}]}]}
-          - {label: Main, name: main, widget: object, fields: [{label: Heading, name: heading, widget: string}, {label: Description, name: description, widget: text}, {label: Image1, name: image1, widget: object, fields: [{label: Image, name: image, widget: image}, {label: Alt, name: alt, widget: string}]}, {label: Image2, name: image2, widget: object, fields: [{label: Image, name: image, widget: image}, {label: Alt, name: alt, widget: string}]}, {label: Image3, name: image3, widget: object, fields: [{label: Image, name: image, widget: image}, {label: Alt, name: alt, widget: string}]}]}
-          - {label: Testimonials, name: testimonials, widget: list, fields: [{label: Quote, name: quote, widget: string}, {label: Author, name: author, widget: string}]}
-          - {label: Full_image, name: full_image, widget: image}
-          - {label: Pricing, name: pricing, widget: object, fields: [{label: Heading, name: heading, widget: string}, {label: Description, name: description, widget: string}, {label: Plans, name: plans, widget: list, fields: [{label: Plan, name: plan, widget: string}, {label: Price, name: price, widget: string}, {label: Description, name: description, widget: string}, {label: Items, name: items, widget: list}]}]}
-      - file: "site/content/values/_index.md"
-        label: "Values Page"
-        name: "values"
-        fields:
-          - {label: Title, name: title, widget: string}
-          - {label: Image, name: image, widget: image}
-          - label: Values
-            name: values
-            widget: list
-            fields:
-              - {label: Heading, name: heading, widget: string}
-              - {label: Text, name: text, widget: text}
-              - {label: Image, name: imageUrl, widget: image}
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
   - name: "site_settings"
     label: "Site Settings"
     files:
       - file: "site/data/footer.json"
-        label: Footer
-        name: footer
+        label: "Footer"
+        name: "footer"
         fields:
-          - {label: Title, name: title, widget: string}
-          - {label: Blurb, name: blurb, widget: text}
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Blurb", name: "blurb", widget: "text"}
       - file: "site/hugo.toml"
-        label: Hugo Config
-        name: config
+        label: "Hugo Config"
+        name: "config"
         editor:
           preview: false
         fields:
-          - {label: Site Title for Browser Tab, name: title, widget: string}
-          - label: Params
-            name: params
-            widget: object
+          - {label: "Site Title for Browser Tab", name: "title", widget: "string"}
+          - label: "Params"
+            name: "params"
+            widget: "object"
             fields:
-              - label: Open Graph Image
-                name: images
-                widget: list
-                field: { label: Image, name: image, widget: image }
+              - label: "Open Graph Image"
+                name: "images"
+                widget: "list"
+                field: {label: "Image", name: "image", widget: "image"}
+  - name: "post"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "site/content/post"
+    path: "{{slug}}/index"
+    create: true
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Intro Blurb", name: "description", widget: "text"}
+      - {label: "Image", name: "image", widget: "image", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
