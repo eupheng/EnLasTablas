@@ -1,39 +1,165 @@
 import {
   acceptInvite,
-  AuthError,
+  confirmEmail,
   getUser,
   handleAuthCallback,
   login,
   MissingIdentityError,
+  recoverPassword,
   requestPasswordRecovery,
-  updateUser
+  verifyEmailChange
 } from "@netlify/identity";
 
 const ADMIN_URL = "/admin/";
+const AUTH_TOKEN_KEYS = [
+  "invite_token",
+  "recovery_token",
+  "confirmation_token",
+  "email_change_token",
+  "access_token"
+];
 
-function describeError(error) {
+function readAuthToken(key) {
+  const sources = [
+    window.location.hash.replace(/^#\/?/, ""),
+    window.location.search.replace(/^\?/, "")
+  ];
+
+  for (const source of sources) {
+    if (!source) {
+      continue;
+    }
+
+    const value = new URLSearchParams(source).get(key);
+    if (value) {
+      return value;
+    }
+  }
+
+  return null;
+}
+
+function findAuthToken() {
+  for (const key of AUTH_TOKEN_KEYS) {
+    const token = readAuthToken(key);
+    if (token) {
+      return {key, token};
+    }
+  }
+
+  return null;
+}
+
+function clearAuthUrl() {
+  const url = new URL(window.location.href);
+  url.hash = "";
+
+  for (const key of AUTH_TOKEN_KEYS) {
+    url.searchParams.delete(key);
+  }
+
+  window.history.replaceState(null, "", url.pathname + url.search);
+}
+
+function getErrorStatus(error) {
+  if (error && typeof error.status === "number") {
+    return error.status;
+  }
+
+  const cause = error && error.cause;
+  if (cause && typeof cause.status === "number") {
+    return cause.status;
+  }
+
+  if (cause && cause.json) {
+    if (typeof cause.json.code === "number") {
+      return cause.json.code;
+    }
+  }
+
+  return undefined;
+}
+
+function getErrorMessage(error) {
+  if (error && error.message) {
+    return error.message;
+  }
+
+  const cause = error && error.cause;
+  if (cause && cause.json && cause.json.msg) {
+    return cause.json.msg;
+  }
+
+  return "";
+}
+
+function needsInvitePassword(error) {
+  return /invited users must specify a password/i.test(getErrorMessage(error));
+}
+
+function describeError(error, context) {
   if (error instanceof MissingIdentityError) {
     return "Sign in is not available right now. Netlify Identity could not be reached.";
   }
 
-  if (error instanceof AuthError) {
-    switch (error.status) {
-      case 401:
-        return "Invalid email or password.";
-      case 403:
-        return "Signups are not allowed. Ask an administrator for an invitation.";
-      case 404:
-        return "We could not find an account for that email address.";
-      case 422:
-        return error.message || "Please check the information you entered.";
-      case 429:
-        return "Too many attempts. Please wait a few minutes and try again.";
-      default:
-        return error.message || "Something went wrong. Please try again.";
-    }
+  const status = getErrorStatus(error);
+  const message = getErrorMessage(error);
+  const isInvite = context === "invite";
+  const isRecovery = context === "recovery";
+
+  if (status === 400 || status === 401) {
+    return "Invalid email or password.";
   }
 
-  return "Something went wrong. Please try again.";
+  if (status === 403) {
+    return "Signups are not allowed. Ask an administrator for an invitation.";
+  }
+
+  if (status === 404) {
+    if (isInvite) {
+      return "This invitation link is no longer valid. Ask an administrator to send a new invitation.";
+    }
+
+    if (isRecovery) {
+      return "This password reset link is no longer valid. Request a new reset email.";
+    }
+
+    return "Invalid email or password.";
+  }
+
+  if (status === 422) {
+    return message || "Please check the information you entered.";
+  }
+
+  if (status === 429) {
+    return "Too many attempts. Please wait a few minutes and try again.";
+  }
+
+  if (/no user found with that email|invalid_grant|invalid.*password/i.test(message)) {
+    if (isInvite) {
+      return "This invitation link is no longer valid. Ask an administrator to send a new invitation.";
+    }
+
+    if (isRecovery) {
+      return "This password reset link is no longer valid. Request a new reset email.";
+    }
+
+    return "Invalid email or password.";
+  }
+
+  if (/user not found/i.test(message)) {
+    if (isInvite) {
+      return "This invitation link is no longer valid. Ask an administrator to send a new invitation.";
+    }
+
+    if (isRecovery) {
+      return "This password reset link is no longer valid. Request a new reset email.";
+    }
+
+    return "Invalid email or password.";
+  }
+
+  return message || "Something went wrong. Please try again.";
 }
 
 function initSignIn() {
@@ -161,6 +287,15 @@ function initSignIn() {
       return;
     }
 
+    if ((state.mode === "invite" || state.mode === "recovery") && !state.token) {
+      showError(
+        state.mode === "invite"
+          ? "This invitation link is no longer valid. Ask an administrator to send a new invitation."
+          : "This password reset link is no longer valid. Request a new reset email."
+      );
+      return;
+    }
+
     setBusy(true);
 
     try {
@@ -174,45 +309,93 @@ function initSignIn() {
         await acceptInvite(state.token, password);
         window.location.href = ADMIN_URL;
       } else if (state.mode === "recovery") {
-        await updateUser({password});
+        await recoverPassword(state.token, password);
         window.location.href = ADMIN_URL;
       }
     } catch (error) {
-      showError(describeError(error));
+      showError(describeError(error, state.mode));
     } finally {
       setBusy(false);
     }
   }
 
   async function processAuthCallback() {
+    const auth = findAuthToken();
+
+    if (!auth) {
+      return false;
+    }
+
+    if (auth.key === "invite_token") {
+      clearAuthUrl();
+      openDialog("invite", auth.token);
+      return true;
+    }
+
+    if (auth.key === "recovery_token") {
+      clearAuthUrl();
+      openDialog("recovery", auth.token);
+      return true;
+    }
+
     try {
-      const result = await handleAuthCallback();
+      const inHash = Boolean(readAuthTokenFromHash(auth.key, auth.token));
 
-      if (!result) {
-        return false;
-      }
+      if (inHash) {
+        const result = await handleAuthCallback();
 
-      if (result.type === "invite") {
-        openDialog("invite", result.token);
+        if (!result) {
+          return false;
+        }
+
+        if (result.type === "invite") {
+          openDialog("invite", result.token);
+          return true;
+        }
+
+        if (result.type === "recovery") {
+          openDialog("recovery", result.token);
+          return true;
+        }
+
+        if (result.type === "confirmation" || result.type === "oauth" || result.type === "email_change") {
+          window.location.href = ADMIN_URL;
+          return true;
+        }
+      } else if (auth.key === "confirmation_token") {
+        await confirmEmail(auth.token);
+        clearAuthUrl();
+        window.location.href = ADMIN_URL;
         return true;
-      }
-
-      if (result.type === "recovery") {
-        openDialog("recovery");
-        return true;
-      }
-
-      if (result.type === "confirmation" || result.type === "oauth" || result.type === "email_change") {
+      } else if (auth.key === "email_change_token") {
+        await verifyEmailChange(auth.token);
+        clearAuthUrl();
         window.location.href = ADMIN_URL;
         return true;
       }
     } catch (error) {
+      if (needsInvitePassword(error)) {
+        clearAuthUrl();
+        openDialog("invite", auth.token);
+        return true;
+      }
+
       openDialog("login");
       showError(describeError(error));
       return true;
     }
 
     return false;
+  }
+
+  function readAuthTokenFromHash(key, expectedToken) {
+    const hash = window.location.hash.replace(/^#\/?/, "");
+    if (!hash) {
+      return null;
+    }
+
+    const token = new URLSearchParams(hash).get(key);
+    return token === expectedToken ? token : null;
   }
 
   openButton.addEventListener("click", () => {
