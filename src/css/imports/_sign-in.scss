@@ -1,0 +1,102 @@
+.signin-dialog {
+  width: calc(100% - 2rem);
+  max-width: 26rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius);
+  box-shadow: 0 1rem 3rem rgba(43, 37, 35, .35);
+  color: var(--black);
+
+  &::backdrop {
+    background-color: rgba(43, 37, 35, .65);
+  }
+}
+
+.signin-form {
+  position: relative;
+  padding: 2rem;
+}
+
+.signin-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--grey-3);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    color: var(--black);
+  }
+}
+
+.signin-field {
+  margin-bottom: 1rem;
+}
+
+.signin-input {
+  display: block;
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid var(--grey-2);
+  border-radius: var(--border-radius);
+  background-color: var(--white);
+  color: var(--black);
+  font: inherit;
+
+  &:focus {
+    border-color: var(--secondary);
+    outline: 2px solid rgba(0, 82, 147, .2);
+  }
+}
+
+.signin-submit {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: .6;
+    cursor: wait;
+  }
+}
+
+.signin-links {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.signin-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.signin-error,
+.signin-message {
+  margin-bottom: 1rem;
+  padding: .65rem .75rem;
+  border-radius: var(--border-radius);
+  font-size: .9rem;
+}
+
+.signin-error {
+  background-color: rgba(206, 17, 38, .1);
+  color: var(--primary);
+}
+
+.signin-message {
+  background-color: rgba(0, 82, 147, .1);
+  color: var(--secondary);
+}

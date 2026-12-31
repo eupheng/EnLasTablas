@@ -1526,6 +1526,13 @@
   resolved "https://registry.yarnpkg.com/@mapbox/unitbezier/-/unitbezier-0.0.0.tgz#15651bd553a67b8581fb398810c98ad86a34524e"
   integrity sha512-HPnRdYO0WjFjRTSwO3frz1wKaU649OBFPX3Zo/2WZvuRi6zMiRGui8SnPQiQABgqCf8YikDe5t3HViTVw1WUzA==
 
+"@netlify/identity@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@netlify/identity/-/identity-2.0.1.tgz#798a2d8e296165a4448b6a4bae298f4238d7684c"
+  integrity sha512-tKOJddHz1GHGbNsKSMaPjmtBiAJ76vU/CBmfZfiliO0SUtWbsJ7pdiXeki/73qyTR708r/NGsC0DnvUO1ebQtA==
+  dependencies:
+    gotrue-js "^1.0.1"
+
 "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
   version "5.1.1-v1"
   resolved "https://registry.yarnpkg.com/@nicolo-ribaudo/eslint-scope-5-internals/-/eslint-scope-5-internals-5.1.1-v1.tgz#dbf733a965ca47b1973177dc0bb6c889edcfb129"
@@ -5505,6 +5512,11 @@ gotrue-js@^0.9.24:
   integrity sha512-NSFwJlFfWxHd1zHDitysbh+amFPHBAyQG1YmecZJTaSe8TlC7Wja1ewdUBikfJBblN3SqghS6aViMd+Q/pPzGQ==
   dependencies:
     micro-api-client "^3.2.1"
+
+gotrue-js@^1.0.1:
+  version "1.0.2"
+  resolved "https://registry.yarnpkg.com/gotrue-js/-/gotrue-js-1.0.2.tgz#e9121838fca14318cdbc8700c81b4540785062d4"
+  integrity sha512-r7CxdPUej/xqVL/7kAIyqgBju6Xlo6Ppnc90RE3QEwPX0pIDh7ogi1/W1/jD0C7ZXgu61ECK/jeAHXNXckvopg==
 
 graceful-fs@^4.1.10, graceful-fs@^4.1.2, graceful-fs@^4.1.6, graceful-fs@^4.2.0, graceful-fs@^4.2.4, graceful-fs@^4.2.6, graceful-fs@^4.2.9:
   version "4.2.11"

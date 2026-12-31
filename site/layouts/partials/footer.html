@@ -46,5 +46,33 @@
 		</div>
 	</div>
 
+	<div class="tc ph3 pb3">
+		<button type="button" class="btn btn-light" data-signin-open>Sign in</button>
+		<p class="f6 white mt2 mb0">Site editors: sign in to manage content.</p>
+	</div>
+
+	<dialog class="signin-dialog" data-signin-dialog aria-labelledby="signin-title">
+		<form class="signin-form" data-signin-form novalidate>
+			<button type="button" class="signin-close" data-signin-close aria-label="Close sign in">&times;</button>
+			<h2 id="signin-title" class="f3 b lh-title mb1" data-signin-title>Sign in to the CMS</h2>
+			<p class="f6 grey-3 mb3" data-signin-description>Use the email address and password from your invitation.</p>
+			<div class="signin-field" data-signin-email-field>
+				<label for="signin-email" class="f6 b db mb1">Email</label>
+				<input id="signin-email" name="email" type="email" autocomplete="username" required class="signin-input">
+			</div>
+			<div class="signin-field">
+				<label for="signin-password" class="f6 b db mb1" data-signin-password-label>Password</label>
+				<input id="signin-password" name="password" type="password" autocomplete="current-password" class="signin-input">
+			</div>
+			<p class="signin-error" data-signin-error role="alert" hidden></p>
+			<p class="signin-message" data-signin-message role="status" hidden></p>
+			<button type="submit" class="btn signin-submit" data-signin-submit>Sign in</button>
+			<div class="signin-links" data-signin-links>
+				<button type="button" class="signin-link" data-signin-forgot>Forgot password?</button>
+			</div>
+			<p class="f7 grey-3 mt3 mb0" data-signin-note>Access is invitation only. Ask an administrator to send you a Netlify Identity invite.</p>
+		</form>
+	</dialog>
+
 </footer>
 
