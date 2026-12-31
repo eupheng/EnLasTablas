@@ -3,6 +3,7 @@
 import "./css/main.scss";
 
 import initCalendars from "./js/calendar";
+import initSignIn from "./js/sign-in";
 
 const mobileMenu = document.querySelector("[data-mobile-menu]");
 const nav = document.querySelector("[data-nav]");
@@ -16,6 +17,7 @@ if (mobileMenu) {
 }
 
 initCalendars();
+initSignIn();
 
 // Say hello
 // eslint-disable-next-line no-console
