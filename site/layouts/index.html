@@ -9,11 +9,6 @@
   <div class="hero__inner">
     <h1 class="hero__title">{{ .Title }}</h1>
     <p class="hero__value">{{ i18n "home_note" }}</p>
-    <div class="button-row hero__ctas">
-      <a class="btn btn-primary" href="{{ i18n "path_classes" }}">{{ if $isEs }}Inscríbete{{ else }}Enroll{{ end }}</a>
-      <a class="btn" href="{{ i18n "path_schedule" }}">{{ if $isEs }}Horario{{ else }}Schedule{{ end }}</a>
-      <a class="btn btn-donate" href="{{ i18n "path_donate" }}">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
-    </div>
     {{ with .Params.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
   </div>
 </section>
