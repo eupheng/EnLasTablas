@@ -5,6 +5,7 @@ import "./css/main.scss";
 import initCalendars from "./js/calendar";
 import initSignIn from "./js/sign-in";
 import initDonate from "./js/donate";
+import initForms from "./js/forms";
 
 const mobileMenu = document.querySelector("[data-mobile-menu]");
 const nav = document.querySelector("[data-nav]");
@@ -12,7 +13,10 @@ const nav = document.querySelector("[data-nav]");
 function toggleMobileMenu() {
   const isOpen = nav.classList.toggle("menu-open");
   mobileMenu.setAttribute("aria-expanded", String(isOpen));
-  mobileMenu.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  const label = isOpen
+    ? mobileMenu.dataset.labelClose || "Close menu"
+    : mobileMenu.dataset.labelOpen || "Open menu";
+  mobileMenu.setAttribute("aria-label", label);
 }
 
 if (mobileMenu && nav) {
@@ -22,7 +26,4 @@ if (mobileMenu && nav) {
 initCalendars();
 initSignIn();
 initDonate();
-
-// Say hello
-// eslint-disable-next-line no-console
-console.log("🦊 Hello! Edit me in src/index.js");
+initForms();

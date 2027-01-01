@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
 
 {{ partial "jumbotron" (dict "imageUrl" (.Params.image | default "/img/IMG_4872-scaled.jpg") "title" .Title "subtitle" (.Date.Format "Monday, January 2, 2006")) }}
 
@@ -11,19 +12,19 @@
   <div class="flex-ns flex-wrap mb4">
     {{ with .Params.time }}
       <div class="w-50-ns ph2-ns mb3">
-        <h2 class="f5 b lh-title mb1 primary">Time</h2>
+        <h2 class="f5 b lh-title mb1 primary">{{ if $isEs }}Hora{{ else }}Time{{ end }}</h2>
         <p class="mb0">{{ . }}</p>
       </div>
     {{ end }}
     {{ with .Params.location }}
       <div class="w-50-ns ph2-ns mb3">
-        <h2 class="f5 b lh-title mb1 primary">Location</h2>
+        <h2 class="f5 b lh-title mb1 primary">{{ if $isEs }}Lugar{{ else }}Location{{ end }}</h2>
         <p class="mb0">{{ . }}</p>
       </div>
     {{ end }}
     {{ with .Params.price }}
       <div class="w-50-ns ph2-ns mb3">
-        <h2 class="f5 b lh-title mb1 primary">Cost</h2>
+        <h2 class="f5 b lh-title mb1 primary">{{ if $isEs }}Costo{{ else }}Cost{{ end }}</h2>
         <p class="mb0">{{ . }}</p>
       </div>
     {{ end }}
@@ -32,8 +33,8 @@
   {{ .Content }}
 
   <div class="button-row center-row mt4">
-    <a href="/events/" class="btn">Back to events</a>
-    <a href="/donate/" class="btn btn-donate">Donate</a>
+    <a href="{{ i18n "path_events" }}" class="btn">{{ if $isEs }}Volver a eventos{{ else }}Back to events{{ end }}</a>
+    <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
   </div>
 
 </div>

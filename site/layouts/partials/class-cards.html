@@ -1,9 +1,10 @@
 <div class="class-cards">
   {{ range . }}
+  {{ $img := printf "/.netlify/images?url=%s&w=480&fm=avif&q=70" .image }}
   <article class="class-card">
-    <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy" width="480" height="320">
+    <img src="{{ $img }}" alt="{{ .alt }}" loading="lazy" width="480" height="320">
     <p class="class-card__eyebrow">{{ .category }} &bull; {{ .audience }}</p>
-    <h3 class="class-card__title"><a href="/schedule/">{{ .title }}</a></h3>
+    <h3 class="class-card__title"><a href="{{ i18n "path_schedule" }}">{{ .title }}</a></h3>
     <p>{{ .description }}</p>
     <p class="class-card__meta">{{ .ages }} &bull; {{ .days }} &bull; {{ .price }} {{ .priceUnit }}</p>
     <p class="class-card__meta">Instructor: {{ .instructor }}</p>

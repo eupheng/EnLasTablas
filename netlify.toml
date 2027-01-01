@@ -21,3 +21,224 @@
 
   [plugins.inputs]
     record = true
+
+# ---------------------------------------------------------------------------
+# Canonical host / protocol (force)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "https://www.enlastablas.org/*"
+  to = "https://enlastablas.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://enlastablas.org/*"
+  to = "https://enlastablas.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.enlastablas.org/*"
+  to = "https://enlastablas.org/:splat"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------------------
+# Legacy WordPress paths -> new IA (single hop, 301)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/products"
+  to = "/classes/"
+  status = 301
+
+[[redirects]]
+  from = "/products/"
+  to = "/classes/"
+  status = 301
+
+[[redirects]]
+  from = "/products/:slug"
+  to = "/classes/:slug/"
+  status = 301
+
+[[redirects]]
+  from = "/products/:slug/"
+  to = "/classes/:slug/"
+  status = 301
+
+[[redirects]]
+  from = "/values"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/values/"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/our-story"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/our-story/"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/support-us"
+  to = "/donate/"
+  status = 301
+
+[[redirects]]
+  from = "/support-us/"
+  to = "/donate/"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us/"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/events/"
+  to = "/events"
+  status = 301
+
+[[redirects]]
+  from = "/event/:slug"
+  to = "/events/:slug/"
+  status = 301
+
+[[redirects]]
+  from = "/event/:slug/"
+  to = "/events/:slug/"
+  status = 301
+
+# ---------------------------------------------------------------------------
+# Template demo blog + WordPress residue -> gone (410)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/post"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/post/"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/post/*"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/wp-content/*"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/wp-includes/*"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/wp-json/*"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/xmlrpc.php"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/readme.html"
+  to = "/"
+  status = 410
+
+# ---------------------------------------------------------------------------
+# Security + cache headers
+# CSP ships in Report-Only first. TODO(2027-01-08): move to enforced
+# Content-Security-Policy after 7 clean days of reports.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy-Report-Only = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://identity.netlify.com; connect-src 'self' https://identity.netlify.com https://api.netlify.com; frame-src https://www.openstreetmap.org; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.avif"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---------------------------------------------------------------------------
+# Deploy-context: keep previews out of search indexes
+# ---------------------------------------------------------------------------
+[[context.deploy-preview.headers]]
+  for = "/*"
+  [context.deploy-preview.headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[context.branch-deploy.headers]]
+  for = "/*"
+  [context.branch-deploy.headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/health"
+  status = 200

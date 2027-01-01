@@ -1,7 +1,8 @@
 baseurl = "/"
 languageCode = "en-us"
-languageLang = "en"
 title = "En Las Tablas Performing Arts"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 
 # RSS, categories and tags disabled for an easy start
 # See configuration options for more details:
@@ -15,3 +16,13 @@ buildFuture = true
 images = ["img/og-image.jpg"]
 canonicalBase = "https://enlastablas.org"
 description = "Bilingual dance, theatre, and music classes for children, teens, and adults in Hermosa, Chicago."
+
+[languages]
+  [languages.en]
+    languageCode = "en-US"
+    languageName = "English"
+    weight = 1
+  [languages.es]
+    languageCode = "es-419"
+    languageName = "Español"
+    weight = 2

@@ -1,0 +1,4 @@
+Contact: mailto:info@enlastablas.org
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: en, es
+Canonical: https://enlastablas.org/.well-known/security.txt

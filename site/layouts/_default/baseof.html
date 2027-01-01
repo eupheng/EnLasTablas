@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="{{ $.Site.Language.Lang }}">
+<html lang="{{ .Site.LanguageCode }}">
   {{ partial "head" . }}
   <body class="sans-serif">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">{{ i18n "skip" }}</a>
 
     {{ block "header" . }}{{ partial "nav" . }}{{ end }}
 

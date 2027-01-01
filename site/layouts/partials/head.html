@@ -4,10 +4,16 @@
   {{ $base := .Site.Params.canonicalBase | default "https://enlastablas.org" }}
   {{ $title := printf "%s | %s" .Title $brand }}
   {{ if .IsHome }}
-    {{ $title = "Dance & Theatre Classes in Hermosa, Chicago | En Las Tablas Performing Arts" }}
+    {{ if eq .Site.Language.Lang "es" }}
+      {{ $title = "Clases de danza y teatro en Hermosa, Chicago | En Las Tablas" }}
+    {{ else }}
+      {{ $title = "Dance & Theatre Classes in Hermosa, Chicago | En Las Tablas Performing Arts" }}
+    {{ end }}
   {{ end }}
+  {{ with .Params.seoTitle }}{{ $title = . }}{{ end }}
   {{ $desc := .Params.description | default .Site.Params.description }}
   {{ $canonical := printf "%s%s" $base .RelPermalink }}
+  {{ $ogImage := printf "%s%s" $base "/img/og-image.jpg" }}
 
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -18,17 +24,28 @@
   <meta name="description" content="{{ $desc }}">
   <link rel="canonical" href="{{ $canonical }}">
 
+  {{ range .AllTranslations }}
+    {{ if eq .Site.Language.Lang "en" }}
+      <link rel="alternate" hreflang="en-US" href="{{ $base }}{{ .RelPermalink }}">
+      <link rel="alternate" hreflang="x-default" href="{{ $base }}{{ .RelPermalink }}">
+    {{ else if eq .Site.Language.Lang "es" }}
+      <link rel="alternate" hreflang="es-419" href="{{ $base }}{{ .RelPermalink }}">
+    {{ end }}
+  {{ end }}
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ $brand }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:url" content="{{ $canonical }}">
-  <meta property="og:image" content="{{ printf "%s%s" $base "/img/og-image.jpg" }}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{ if eq .Site.Language.Lang "es" }}es_419{{ else }}en_US{{ end }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ $desc }}">
-  <meta name="twitter:image" content="{{ printf "%s%s" $base "/img/og-image.jpg" }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
 
   {{ $stylesheet := .Site.Data.webpack.main }}
   {{ with $stylesheet.css }}
@@ -37,6 +54,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap">
   <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
 
   <!-- Favicons -->
@@ -46,4 +64,6 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="mask-icon" href="/img/safari-pinned-tab.svg" color="#005293">
   <meta name="theme-color" content="#005293">
+
+  {{ partial "schema" . }}
 </head>

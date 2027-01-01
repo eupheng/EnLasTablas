@@ -1,5 +1,7 @@
 {{ $events := slice }}
-{{ range where .Site.RegularPages "Section" "events" }}
+{{ $pages := where .Site.RegularPages "Section" "events" }}
+{{ if not $pages }}{{ $pages = where (index .Sites 0).RegularPages "Section" "events" }}{{ end }}
+{{ range $pages }}
   {{ $events = $events | append (dict
     "title" .Title
     "date" (.Date.Format "2006-01-02")

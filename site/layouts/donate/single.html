@@ -1,12 +1,13 @@
 {{ define "main" }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
 <section class="page-section mw7 center ph3 pv4">
   <h1 class="f2 b lh-title mb3">{{ .Title }}</h1>
   {{ .Content }}
   <p>TODO_CONTENT(donation-receipt-language): confirm the receipt and acknowledgement wording with the payment provider.</p>
   <div class="button-row">
-    <a href="/" class="btn btn-primary">Back to home</a>
-    <a href="/classes/" class="btn">Explore classes</a>
-    <a href="/donate/" class="btn btn-donate">Donate again</a>
+    <a href="{{ if $isEs }}/es/{{ else }}/{{ end }}" class="btn btn-primary">{{ if $isEs }}Volver al inicio{{ else }}Back to home{{ end }}</a>
+    <a href="{{ i18n "path_classes" }}" class="btn">{{ if $isEs }}Explora las clases{{ else }}Explore classes{{ end }}</a>
+    <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar de nuevo{{ else }}Donate again{{ end }}</a>
   </div>
 </section>
 {{ end }}

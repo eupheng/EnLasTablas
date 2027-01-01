@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
+{{ $pages := where .Site.RegularPages "Section" "events" }}
+{{ if not $pages }}{{ $pages = where (index .Sites 0).RegularPages "Section" "events" }}{{ end }}
 
 {{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
 
@@ -7,9 +10,9 @@
 </div>
 
 <div class="mw7 center ph3 pb4">
-  <h2 class="f2 b lh-title mb3">Upcoming events</h2>
+  <h2 class="f2 b lh-title mb3">{{ if $isEs }}Próximos eventos{{ else }}Upcoming events{{ end }}</h2>
   <ul class="event-list">
-    {{ range where .Site.RegularPages "Section" "events" }}
+    {{ range $pages }}
     <li class="event-list__item">
       <a href="{{ .RelPermalink }}" class="event-list__title">{{ .Title }}</a>
       <p class="event-list__meta">{{ .Date.Format "Monday, January 2, 2006" }}{{ with .Params.time }} &bull; {{ . }}{{ end }}{{ with .Params.location }} &bull; {{ . }}{{ end }}</p>
@@ -23,8 +26,8 @@
 
 <div class="mw7 center ph3 pb4">
   <div class="button-row center-row mt4">
-    <a href="/contact/" class="btn">Ask about an event</a>
-    <a href="/donate/" class="btn btn-donate">Donate</a>
+    <a href="{{ i18n "path_contact" }}" class="btn">{{ if $isEs }}Pregunta por un evento{{ else }}Ask about an event{{ end }}</a>
+    <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
   </div>
 </div>
 
