@@ -195,6 +195,13 @@ collections: # A list of collections the CMS should be able to edit
         fields:
           - {label: "Title", name: "title", widget: "string"}
           - {label: "Blurb", name: "blurb", widget: "text"}
+      - file: "site/data/language.json"
+        label: "Language Toggle (EN / ES)"
+        name: "language"
+        fields:
+          - {label: "Show the ES (Spanish) language toggle", name: "showEsToggle", widget: "boolean", default: true, hint: "Turn off to hide the EN / ES language switch in the header and mobile menu."}
+          - {label: "English label", name: "enLabel", widget: "string", default: "EN"}
+          - {label: "Spanish label", name: "esLabel", widget: "string", default: "ES"}
       - file: "site/hugo.toml"
         label: "Hugo Config"
         name: "config"

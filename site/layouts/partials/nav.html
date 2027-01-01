@@ -1,4 +1,9 @@
 {{ $site := .Site.Data.site }}
+{{ $lang := .Site.Data.language }}
+{{ $showLangToggle := true }}
+{{ if isset $lang "showEsToggle" }}{{ $showLangToggle = $lang.showEsToggle }}{{ end }}
+{{ $enLabel := $lang.enLabel | default "EN" }}
+{{ $esLabel := $lang.esLabel | default "ES" }}
 {{ $p := .RelPermalink }}
 {{ $isEs := eq .Site.Language.Lang "es" }}
 {{ $enUrl := "/" }}
@@ -19,11 +24,13 @@
         <span class="site-header__phone-label">{{ $site.phone }}</span>
       </a>
 
+      {{ if $showLangToggle }}
       <div class="lang-switch" aria-label="Language">
-        <a href="{{ $enUrl }}" lang="en" hreflang="en-US"{{ if not $isEs }} aria-current="true"{{ end }}>EN</a>
+        <a href="{{ $enUrl }}" lang="en" hreflang="en-US"{{ if not $isEs }} aria-current="true"{{ end }}>{{ $enLabel }}</a>
         <span aria-hidden="true">|</span>
-        <a href="{{ $esUrl }}" lang="es" hreflang="es-419"{{ if $isEs }} aria-current="true"{{ end }}>ES</a>
+        <a href="{{ $esUrl }}" lang="es" hreflang="es-419"{{ if $isEs }} aria-current="true"{{ end }}>{{ $esLabel }}</a>
       </div>
+      {{ end }}
 
       <a href="{{ i18n "path_donate" }}" class="btn btn-donate">
         <span class="site-header__donate-full">{{ i18n "donate_button" }}</span>
@@ -52,10 +59,12 @@
       <li><a href="{{ $events }}"{{ if hasPrefix $p $events }} aria-current="page"{{ end }}>{{ i18n "nav_events" }}</a></li>
       <li><a href="{{ $about }}"{{ if hasPrefix $p $about }} aria-current="page"{{ end }}>{{ i18n "nav_about" }}</a></li>
       <li><a href="{{ $donate }}"{{ if hasPrefix $p $donate }} aria-current="page"{{ end }}>{{ i18n "nav_donate" }}</a></li>
+      {{ if $showLangToggle }}
       <li class="nav-menu__lang" aria-label="{{ if $isEs }}Idioma{{ else }}Language{{ end }}">
-        <a href="{{ $enUrl }}" lang="en" hreflang="en-US"{{ if not $isEs }} aria-current="true"{{ end }}>EN</a>
-        <a href="{{ $esUrl }}" lang="es" hreflang="es-419"{{ if $isEs }} aria-current="true"{{ end }}>ES</a>
+        <a href="{{ $enUrl }}" lang="en" hreflang="en-US"{{ if not $isEs }} aria-current="true"{{ end }}>{{ $enLabel }}</a>
+        <a href="{{ $esUrl }}" lang="es" hreflang="es-419"{{ if $isEs }} aria-current="true"{{ end }}>{{ $esLabel }}</a>
       </li>
+      {{ end }}
     </ul>
   </nav>
 </header>
