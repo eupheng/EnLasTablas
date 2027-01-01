@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "Meet En Las Tablas Performing Arts: a bilingual, nonprofit arts school in Hermosa, Chicago, established in 2006."
 image: /img/IMG_4872-scaled.jpg
 values:
   - heading: "Our Mission"

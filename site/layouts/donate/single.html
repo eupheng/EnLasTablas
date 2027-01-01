@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="page-section mw7 center ph3 pv4">
+  <h1 class="f2 b lh-title mb3">{{ .Title }}</h1>
+  {{ .Content }}
+  <p>TODO_CONTENT(donation-receipt-language): confirm the receipt and acknowledgement wording with the payment provider.</p>
+  <div class="button-row">
+    <a href="/" class="btn btn-primary">Back to home</a>
+    <a href="/classes/" class="btn">Explore classes</a>
+    <a href="/donate/" class="btn btn-donate">Donate again</a>
+  </div>
+</section>
+{{ end }}

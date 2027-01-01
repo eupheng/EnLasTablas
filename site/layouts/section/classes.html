@@ -1,0 +1,35 @@
+{{ define "main" }}
+
+{{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
+
+<div class="mw7 center ph3 pt4">
+  {{ with .Params.intro }}
+    <h2 class="f2 b lh-title mb2">{{ .heading }}</h2>
+    <p class="mw6">{{ .description }}</p>
+  {{ end }}
+</div>
+
+{{ partial "class-cards" .Site.Data.classes.classes }}
+
+{{ with .Params.main }}
+<div class="mw7 center">
+  <div class="mw6 ph3 mb3 pt4">
+    <h2 class="f2 b lh-title mb2">{{ .heading }}</h2>
+    <p>{{ .description }}</p>
+  </div>
+</div>
+
+{{ partial "image-grid" . }}
+{{ end }}
+
+<div class="pb4">
+  {{ range .Params.testimonials }}
+    {{ partial "blockquote" . }}
+  {{ end }}
+</div>
+
+<img src="{{ .Params.full_image }}" alt="TODO_CONTENT(alt-text-classes-full-width)" class="db w-100" loading="lazy">
+
+{{ partial "table" .Params.pricing }}
+
+{{ end }}

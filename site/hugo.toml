@@ -13,3 +13,5 @@ buildFuture = true
 
 [params]
 images = ["img/og-image.jpg"]
+canonicalBase = "https://enlastablas.org"
+description = "Bilingual dance, theatre, and music classes for children, teens, and adults in Hermosa, Chicago."

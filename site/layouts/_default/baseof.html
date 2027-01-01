@@ -2,16 +2,19 @@
 <html lang="{{ $.Site.Language.Lang }}">
   {{ partial "head" . }}
   <body class="sans-serif">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    {{ block "header" . }}{{ partial "nav" . }}{{end}}
+    {{ block "header" . }}{{ partial "nav" . }}{{ end }}
 
-    {{ block "main" . }}{{ end }}
+    <main id="main-content">
+      {{ block "main" . }}{{ end }}
+    </main>
 
-    {{ block "footer" . }}{{ partial "footer" . }}{{end}}
+    {{ block "footer" . }}{{ partial "footer" . }}{{ end }}
 
     {{ $script := .Site.Data.webpack.main }}
     {{ with $script.js }}
-      <script src="{{ relURL . }}"></script>
+      <script src="{{ relURL . }}" defer></script>
     {{ end }}
   </body>
 </html>

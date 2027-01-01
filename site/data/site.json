@@ -1,0 +1,70 @@
+{
+  "name": "En Las Tablas Performing Arts",
+  "legalName": "En Las Tablas Performing Arts, NFP",
+  "ein": "20-5008764",
+  "nonprofitStatus": "501(c)(3)",
+  "taxStatement": "Tax-deductible to the extent allowed by law.",
+  "address": {
+    "street": "4111 W Armitage Ave, Fl 1",
+    "city": "Chicago",
+    "state": "IL",
+    "postalCode": "60639",
+    "full": "4111 W Armitage Ave, Fl 1, Chicago, IL 60639",
+    "mapsUrl": "https://www.openstreetmap.org/?mlat=41.916929&mlon=-87.729559#map=17/41.916929/-87.729559"
+  },
+  "geo": {
+    "lat": 41.916929,
+    "lng": -87.729559
+  },
+  "phone": "(773) 805-4325",
+  "phoneHref": "tel:+17738054325",
+  "email": "info@enlastablas.org",
+  "hours": "TODO_CONTENT(studio-hours)",
+  "sponsors": "TODO_CONTENT(sponsors)",
+  "socials": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/enlastablas.performingarts",
+      "icon": "icons-facebook"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/en_lastablas",
+      "icon": "icons-instagram"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/user/EnLasTablas",
+      "icon": "icons-vimeo"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/company/en-las-tablas-performing-arts",
+      "icon": "icons-linkedin"
+    }
+  ],
+  "donate": {
+    "provider": "Network for Good",
+    "projectId": "53435",
+    "url": "https://npo.networkforgood.org/Donate/MakeDonation.aspx?projectId=53435",
+    "note": "Temporary fallback for Network for Good project 53435; TODO_CONTENT(donation-endpoint) pending confirmation of replacement.",
+    "amounts": [
+      {
+        "amount": 35,
+        "label": "One class"
+      },
+      {
+        "amount": 175,
+        "label": "One session"
+      },
+      {
+        "amount": 420,
+        "label": "Scholarship"
+      }
+    ]
+  },
+  "testimonial": {
+    "quote": "En Las Tablas Performing Arts has helped my kids in many aspects—socially, artistically, and mentally. Their confidence has grown tremendously as well.",
+    "author": "Elena, Parent"
+  }
+}

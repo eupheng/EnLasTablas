@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{ $site := .Site.Data.site }}
+{{ $donate := $site.donate }}
+
+{{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
+
+<div class="mw7 center ph3 pv4">
+  {{ .Content }}
+
+  <h2 class="f2 b lh-title mb3">Make a gift</h2>
+
+  <form class="donate-form" data-donate-form novalidate>
+    <fieldset class="donate-amounts" data-donate-base="{{ $donate.url }}">
+      <legend class="f5 b mb2">Gift amount</legend>
+      {{ range $i, $a := $donate.amounts }}
+      <label class="donate-option">
+        <input type="radio" name="donate-amount" value="{{ $a.amount }}" data-donate-amount{{ if eq $i 0 }} checked{{ end }}>
+        <span class="donate-option__amount">${{ $a.amount }}</span>
+        <span class="donate-option__label">{{ $a.label }}</span>
+      </label>
+      {{ end }}
+    </fieldset>
+
+    <label class="donate-monthly">
+      <input type="checkbox" name="donate-monthly" data-donate-monthly>
+      <span>Make this a monthly gift</span>
+    </label>
+
+    <p class="donate-summary" data-donate-summary aria-live="polite">Selected: $35 one-time — One class</p>
+
+    <p>
+      <a class="btn btn-donate" href="{{ $donate.url }}" data-donate-link rel="noopener">Donate now</a>
+    </p>
+  </form>
+
+  <p class="donate-note">{{ $donate.note }}</p>
+
+  <p>EIN {{ $site.ein }} &middot; {{ $site.nonprofitStatus }} &middot; {{ $site.taxStatement }}</p>
+
+  <p class="small">After donating, our thank-you page lives at <a href="/donate/thanks/">/donate/thanks/</a>. TODO_CONTENT(donate-thanks-return-url): confirm the payment provider's return URL.</p>
+</div>
+
+{{ end }}
