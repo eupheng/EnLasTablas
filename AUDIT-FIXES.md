@@ -25,3 +25,50 @@ Preview URL: Netlify creates the deploy preview from this run after changes are 
 ## Later batches (not started in this step)
 
 Batches 2–5 remain pending per the request to confirm decisions before Batch 2.
+
+---
+
+# Audit fixes — Batches 2–5
+
+Verification note: per project rules no build command was run locally, so preview-only checks (redirect hops, HTTP status codes, Lighthouse, Forms inbox delivery) are marked as pending until the Netlify preview deploys. Static checks run: JSON parse of `site/data/*.json` and `site/i18n/*.json`, `eslint src`, and grep audits.
+
+## Batch 2 (P0) — redirects + header layer
+
+| Item | Status | Files touched | Verification |
+|---|---|---|---|
+| Legacy 301 table (+ slash variants), template blog and WP residue 410, canonical host/protocol force | Done in repo | `netlify.toml` | Rules reviewed in file; preview curl checks pending. |
+| Real 404 page | Done | `site/layouts/404.html` | Static Hugo routes generate `/404.html`; preview `curl /does-not-exist` pending. |
+| Security + cache headers | Done | `netlify.toml` | HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Frame-Options; immutable asset caching; HTML revalidation. Preview `curl -I` pending. |
+| CSP Report-Only built from detected origins | Done; enforce later | `netlify.toml` | Report-Only shipped for fonts.googleapis/gstatic, identity.netlify.com, openstreetmap.org. Dated TODO(2027-01-08) to enforce after 7 clean days. |
+| robots.txt, security.txt, sitemap | Done | `site/static/robots.txt`, `site/static/.well-known/security.txt` | Hugo sitemap includes `/es/*`; 410 routes are not generated. |
+| Netlify Image CDN + font preload | Done | `site/layouts/index.html`, `site/layouts/partials/class-cards.html`, `site/layouts/partials/head.html` | Image CDN URLs used for hero and class cards; font `display=swap` and stylesheet preload added. |
+| Deploy-context noindex on previews/branches | Done | `netlify.toml` | `X-Robots-Tag: noindex, nofollow` for deploy-preview and branch-deploy contexts. |
+
+## Batch 3 (P1) — bilingual, a11y, structured data
+
+| Item | Status | Files touched | Verification |
+|---|---|---|---|
+| `/es/*` tree with written Spanish routes | Done; editorial review flagged | `site/content/**/*.es.md`, `site/hugo.toml`, `site/i18n/es.json` | `/es/`, `/es/clases/`, `/es/horario/`, `/es/eventos/`, `/es/donar/`, `/es/contacto/`, plus `/es/nosotros/`, `/es/gracias/`, `/es/privacidad/`, `/es/terminos/`, `/es/accesibilidad/`, `/es/finanzas/`, `/es/interes/`. Spanish copy marked `TODO_CONTENT_ES` where human review is required. |
+| hreflang pairs + x-default + `<html lang>` | Done | `site/layouts/partials/head.html`, `site/layouts/_default/baseof.html` | Uses `.AllTranslations`; `en-US` / `es-419` / `x-default`; `<html lang>` uses language code. |
+| Language switch persists via path prefix | Done | `site/layouts/partials/nav.html` | Switch links to the current page's translation, falling back to `/` and `/es/`. |
+| A11y: focus rings, reduced motion, 44px targets, form labels, aria-live, skip link, aria-current | Done | `site/layouts/**`, `src/css/imports/_site.scss`, `site/layouts/partials/form.html` | Focus-visible and reduced-motion CSS verified by review; skip link present; nav uses `aria-current`; forms labeled; status/error regions `role=status`/`role=alert`. Lighthouse pending. |
+| JSON-LD Organization, DanceSchool/LocalBusiness, Event (confirmed only), BreadcrumbList | Done | `site/layouts/partials/schema.html` | One data source `site/data/site.json`; EIN, 501c3, sameAs, address, geo, priceRange, hours TODO; events gated on `confirmed: true` (none currently). Preview JSON.parse pending. |
+| Per-route title, meta description, canonical, OG 1200×630 | Done | `site/layouts/partials/head.html`, content front matter | `seoTitle` overrides on key routes; home titles match requested EN/ES patterns. |
+
+## Batch 4 (P1) — forms, email, contact
+
+| Item | Status | Files touched | Verification |
+|---|---|---|---|
+| Contact + class-interest forms on Netlify Forms with honeypot, consent required, age band only | Done in repo | `site/layouts/partials/form.html`, `site/layouts/section/contact.html`, `site/layouts/section/classes.html`, `src/js/forms.js` | Forms have `data-netlify`, `data-netlify-honeypot`, hidden `form-name`, required consent checkbox linking privacy, no child name/birthdate fields. Inline success + error via `aria-live`. Netlify Forms detection enabled via skill script (HTTP 200). Preview submission pending. |
+| `/thank-you` success route and `/interest` fallback list | Done | `site/content/thank-you.md`, `site/content/interest.md`, `site/layouts/shortcodes/interest-form.html`, `site/layouts/partials/newsletter-form.html` | Newsletter/interest forms post to Netlify Forms; success page exists in EN and ES. |
+| Public email replaced with info@enlastablas.org | Done | `site/data/site.json`, content pages | Contact page and footer use info@enlastablas.org; old sbcglobal address not reintroduced. |
+| Privacy, terms, accessibility, financials pages (EN+ES) | Done with TODO | `site/content/privacy.md`, `terms.md`, `accessibility.md`, `financials.md` + `.es.md` | Financials links ProPublica EIN record and marks FY2023/24 as TODO; legal Spanish copy marked for review. |
+
+## Batch 5 — ops + perf
+
+| Item | Status | Files touched | Verification |
+|---|---|---|---|
+| `/health` function | Done | `netlify/functions/health.ts`, `netlify.toml` | Returns 200 JSON at `/health` via rewrite. Preview curl pending. |
+| Preview noindex, cache headers | Done | `netlify.toml` | Included in Batch 2. |
+| Deploy failure notification | Blocked | — | Requires a monitored destination address / Slack webhook; not configured because none was provided. Ask the user for `EMAIL_NOTIFY` / Slack URL. |
+| Perf budget measurement | Blocked | — | No build was run locally; LCP/CLS/INP and HTML/hero sizes must be measured from the deploy preview (Lighthouse). Structural measures: no client fetch for class cards, lazy images, Image CDN, font preload. |

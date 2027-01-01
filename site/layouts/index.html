@@ -1,16 +1,18 @@
 {{ define "main" }}
 {{ $site := .Site.Data.site }}
 {{ $classes := .Site.Data.classes }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
+{{ $heroImg := printf "/.netlify/images?url=%s&w=1600&fm=avif&q=70" (.Params.image | default "/img/IMG_4872-scaled.jpg") }}
 
-<section class="hero" style="background-image: url('{{ .Params.image }}')">
+<section class="hero" style="background-image: url('{{ $heroImg }}')">
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="hero__inner">
     <h1 class="hero__title">{{ .Title }}</h1>
-    <p class="hero__value">Bilingual dance, theatre, and music classes for ages 3 to adult in Hermosa, Chicago — from $35 per session.</p>
+    <p class="hero__value">{{ i18n "home_note" }}</p>
     <div class="button-row hero__ctas">
-      <a class="btn btn-primary" href="/classes/">Enroll</a>
-      <a class="btn" href="/schedule/">Schedule</a>
-      <a class="btn btn-donate" href="/donate/">Donate</a>
+      <a class="btn btn-primary" href="{{ i18n "path_classes" }}">{{ if $isEs }}Inscríbete{{ else }}Enroll{{ end }}</a>
+      <a class="btn" href="{{ i18n "path_schedule" }}">{{ if $isEs }}Horario{{ else }}Schedule{{ end }}</a>
+      <a class="btn btn-donate" href="{{ i18n "path_donate" }}">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
     </div>
     {{ with .Params.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
   </div>
@@ -18,54 +20,54 @@
 
 <section class="bg-off-white pv4">
   <div class="ph3 mw7 center">
-    <h2 class="f2 b lh-title mb2">Our Classes</h2>
-    <p class="mb4 mw6">Affordable, welcoming performing arts classes for children, teens, and adults.</p>
+    <h2 class="f2 b lh-title mb2">{{ if $isEs }}Nuestras clases{{ else }}Our Classes{{ end }}</h2>
+    <p class="mb4 mw6">{{ if $isEs }}Clases de artes escénicas accesibles y acogedoras para niños, adolescentes y adultos.{{ else }}Affordable, welcoming performing arts classes for children, teens, and adults.{{ end }}</p>
     {{ partial "class-cards" $classes.classes }}
     <div class="button-row center-row mt4">
-      <a href="/classes/" class="btn">See all classes</a>
-      <a href="/schedule/" class="btn btn-primary">View schedule</a>
+      <a href="{{ i18n "path_classes" }}" class="btn">{{ if $isEs }}Ver todas las clases{{ else }}See all classes{{ end }}</a>
+      <a href="{{ i18n "path_schedule" }}" class="btn btn-primary">{{ if $isEs }}Ver horario{{ else }}View schedule{{ end }}</a>
     </div>
   </div>
 </section>
 
 <section class="pv4 ph3">
   <div class="mw7 center">
-    <h2 class="f2 b lh-title mb3">What families say</h2>
+    <h2 class="f2 b lh-title mb3">{{ if $isEs }}Lo que dicen las familias{{ else }}What families say{{ end }}</h2>
     {{ partial "blockquote" $site.testimonial }}
   </div>
 </section>
 
 <section class="trust-bar pv4 ph3">
   <div class="mw7 center">
-    <h2 class="f2 b lh-title mb3">Community trust</h2>
+    <h2 class="f2 b lh-title mb3">{{ if $isEs }}Confianza comunitaria{{ else }}Community trust{{ end }}</h2>
     <ul class="trust-list">
       <li><strong>EIN {{ $site.ein }}</strong><span>{{ $site.nonprofitStatus }} nonprofit</span></li>
-      <li><strong>Board of Directors</strong><span><a href="/about/#board">Meet the board</a></span></li>
-      <li><strong>Sponsors</strong><span>{{ $site.sponsors }}</span></li>
+      <li><strong>{{ if $isEs }}Junta Directiva{{ else }}Board of Directors{{ end }}</strong><span><a href="{{ i18n "path_about" }}#board">{{ if $isEs }}Conoce la junta{{ else }}Meet the board{{ end }}</a></span></li>
+      <li><strong>{{ if $isEs }}Patrocinadores{{ else }}Sponsors{{ end }}</strong><span>{{ $site.sponsors }}</span></li>
     </ul>
   </div>
 </section>
 
 <section class="pv4 ph3 bg-off-white">
   <div class="mw7 center">
-    <h2 class="f2 b lh-title mb3">Find us</h2>
+    <h2 class="f2 b lh-title mb3">{{ if $isEs }}Visítanos{{ else }}Find us{{ end }}</h2>
     <div class="contact-grid">
       <div>
-        <h3 class="f4 b lh-title mb1">Address</h3>
+        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Dirección{{ else }}Address{{ end }}</h3>
         <p><a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a></p>
-        <h3 class="f4 b lh-title mb1">Hours</h3>
+        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Horario{{ else }}Hours{{ end }}</h3>
         <p>{{ $site.hours }}</p>
-        <h3 class="f4 b lh-title mb1">Phone</h3>
+        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Teléfono{{ else }}Phone{{ end }}</h3>
         <p><a href="{{ $site.phoneHref }}">{{ $site.phone }}</a></p>
-        <h3 class="f4 b lh-title mb1">Email</h3>
+        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Correo electrónico{{ else }}Email{{ end }}</h3>
         <p><a href="mailto:{{ $site.email }}">{{ $site.email }}</a></p>
         <div class="button-row">
-          <a href="/contact/" class="btn btn-primary">Contact us</a>
-          <a href="/donate/" class="btn btn-donate">Donate</a>
+          <a href="{{ i18n "path_contact" }}" class="btn btn-primary">{{ if $isEs }}Contáctanos{{ else }}Contact us{{ end }}</a>
+          <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
         </div>
       </div>
       <div class="map-embed">
-        <iframe title="Map showing En Las Tablas Performing Arts at {{ $site.address.full }}" src="https://www.openstreetmap.org/export/embed.html?bbox=-87.734559%2C41.912929%2C-87.724559%2C41.920929&amp;layer=mapnik&amp;marker=41.916929%2C-87.729559" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe title="{{ if $isEs }}Mapa de En Las Tablas Performing Arts en {{ $site.address.full }}{{ else }}Map showing En Las Tablas Performing Arts at {{ $site.address.full }}{{ end }}" src="https://www.openstreetmap.org/export/embed.html?bbox=-87.734559%2C41.912929%2C-87.724559%2C41.920929&amp;layer=mapnik&amp;marker=41.916929%2C-87.729559" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </div>

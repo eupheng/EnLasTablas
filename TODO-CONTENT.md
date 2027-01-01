@@ -34,3 +34,17 @@
 ## Batch 3 placeholders (not created yet)
 
 `TODO_CONTENT_ES(...)` markers for written Spanish copy on `/es`, `/es/clases`, `/es/horario`, `/es/eventos`, `/es/donar`, `/es/contacto` will be added in Batch 3. No machine-translated Spanish was added in Batch 1.
+
+
+## Batch 2–5 additions
+
+| Marker / decision | Missing or needed | Where it appears |
+|---|---|---|
+| `TODO(2027-01-08)` CSP enforcement | Move `Content-Security-Policy-Report-Only` to enforced after 7 clean report days | `netlify.toml` |
+| `EMAIL_NOTIFY` / deploy alert destination | Monitored address or Slack webhook for form notifications and failed production deploys | Netlify UI / project settings |
+| `TODO_CONTENT(financials-fy2023-2024)` | FY2023 and FY2024 filings (latest public record is FY2022) | `/financials/`, `/es/finanzas/` |
+| `TODO_CONTENT(donation-endpoint)` | Still open: confirm Network for Good 53435 vs replacement provider and return URL | `/donate/`, `/es/donar/` |
+| `TODO_CONTENT_ES(schedule-review)`, `events-editorial`, `donate-copy-review`, `contact-copy-review` | Human review of Spanish editorial copy | `/es/horario/`, `/es/eventos/`, `/es/donar/`, `/es/contacto/` |
+| `TODO_CONTENT_ES(privacy-legal-review)`, `terms-legal-review` | Legal review of Spanish privacy and terms | `/es/privacidad/`, `/es/terminos/` |
+| Event confirmations | All four events still `confirmed: false`; excluded from JSON-LD until confirmed | `/events/`, `/es/eventos/` |
+| Open 🛑 decisions from Batch 1 | Donation endpoint, event confirmation, monitored inbox, approval to delete old WP copy/newsletter/NFG link | listed above in this file |

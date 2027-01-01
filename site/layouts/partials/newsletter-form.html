@@ -1,10 +1,17 @@
-<form action="" class="flex-ns mb3">
-
-  <fieldset class="flex-auto mb2 mb0-ns mr2-ns" name="newsletter" action="newsletter-subscribe">
-    <input type="text" id="email" placeholder="Your email" class="w-100">
-    <label for="email">Your email</label>
+{{ $formName := "newsletter" }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
+<form name="{{ $formName }}" method="POST" action="{{ if $isEs }}/es/gracias/{{ else }}/thank-you/{{ end }}" class="newsletter-form flex-ns mb3" data-netlify="true" data-netlify-honeypot="bot-field" data-ajax-form novalidate>
+  <input type="hidden" name="form-name" value="{{ $formName }}">
+  <input type="hidden" name="subject" value="New {{ $formName }} signup from %{formName} (%{submissionId})">
+  <p class="visually-hidden" hidden>
+    <label for="{{ $formName }}-bot-field">Do not fill this in</label>
+    <input id="{{ $formName }}-bot-field" name="bot-field" tabindex="-1" autocomplete="off">
+  </p>
+  <fieldset class="flex-auto mb2 mb0-ns mr2-ns">
+    <label class="visually-hidden" for="{{ $formName }}-email">{{ i18n "footer_newsletter_label" }}</label>
+    <input id="{{ $formName }}-email" name="email" type="email" autocomplete="email" placeholder="{{ i18n "footer_newsletter_label" }}" required class="w-100">
   </fieldset>
-
-  <button class="btn btn-light mb3 w-100 w-auto-ns mb0-ns raise" type="submit">Submit</button>
-
+  <button class="btn btn-light mb3 w-100 w-auto-ns mb0-ns raise" type="submit">{{ i18n "footer_newsletter_submit" }}</button>
+  <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+  <p class="form-error" data-form-error role="alert" hidden></p>
 </form>

@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
 
 {{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
 
@@ -7,24 +8,24 @@
 
   <div class="table-scroll">
     <table class="schedule-table">
-      <caption>Weekly class schedule: day, class, ages, price, and instructor</caption>
+      <caption>{{ if $isEs }}Horario semanal de clases: día, clase, edades, precio e instructor{{ else }}Weekly class schedule: day, class, ages, price, and instructor{{ end }}</caption>
       <thead>
         <tr>
-          <th scope="col">Day</th>
-          <th scope="col">Class</th>
-          <th scope="col">Ages</th>
-          <th scope="col">Price</th>
-          <th scope="col">Instructor</th>
+          <th scope="col">{{ if $isEs }}Día{{ else }}Day{{ end }}</th>
+          <th scope="col">{{ if $isEs }}Clase{{ else }}Class{{ end }}</th>
+          <th scope="col">{{ if $isEs }}Edades{{ else }}Ages{{ end }}</th>
+          <th scope="col">{{ if $isEs }}Precio{{ else }}Price{{ end }}</th>
+          <th scope="col">{{ if $isEs }}Instructor{{ else }}Instructor{{ end }}</th>
         </tr>
       </thead>
       <tbody>
         {{ range .Site.Data.classes.classes }}
         <tr>
-          <th scope="row" data-label="Day">{{ .days }}</th>
-          <td data-label="Class">{{ .title }}</td>
-          <td data-label="Ages">{{ .ages }}</td>
-          <td data-label="Price">{{ .price }} {{ .priceUnit }}</td>
-          <td data-label="Instructor">{{ .instructor }}</td>
+          <th scope="row" data-label="{{ if $isEs }}Día{{ else }}Day{{ end }}">{{ .days }}</th>
+          <td data-label="{{ if $isEs }}Clase{{ else }}Class{{ end }}">{{ .title }}</td>
+          <td data-label="{{ if $isEs }}Edades{{ else }}Ages{{ end }}">{{ .ages }}</td>
+          <td data-label="{{ if $isEs }}Precio{{ else }}Price{{ end }}">{{ .price }} {{ .priceUnit }}</td>
+          <td data-label="{{ if $isEs }}Instructor{{ else }}Instructor{{ end }}">{{ .instructor }}</td>
         </tr>
         {{ end }}
       </tbody>
@@ -32,9 +33,9 @@
   </div>
 
   <div class="button-row center-row mt4">
-    <a href="/classes/" class="btn">See class details</a>
-    <a href="/contact/" class="btn btn-primary">Ask about enrollment</a>
-    <a href="/donate/" class="btn btn-donate">Donate</a>
+    <a href="{{ i18n "path_classes" }}" class="btn">{{ if $isEs }}Ver detalles de clases{{ else }}See class details{{ end }}</a>
+    <a href="{{ i18n "path_contact" }}" class="btn btn-primary">{{ if $isEs }}Pregunta por inscripción{{ else }}Ask about enrollment{{ end }}</a>
+    <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
   </div>
 </div>
 

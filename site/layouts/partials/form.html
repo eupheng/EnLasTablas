@@ -1,0 +1,72 @@
+{{ $formName := .formName | default "contact" }}
+{{ $heading := .heading | default "Send us a message" }}
+{{ $submit := .submit | default (i18n "form_submit") }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
+{{ $consentUrl := i18n "path_privacy" }}
+<form name="{{ $formName }}" method="POST" action="{{ if $isEs }}/es/gracias/{{ else }}/thank-you/{{ end }}" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-form" data-ajax-form novalidate>
+  <input type="hidden" name="form-name" value="{{ $formName }}">
+  <input type="hidden" name="subject" value="New {{ $formName }} message from %{formName} (%{submissionId})">
+  <p class="visually-hidden" hidden>
+    <label for="{{ $formName }}-bot-field">Do not fill this in</label>
+    <input id="{{ $formName }}-bot-field" name="bot-field" tabindex="-1" autocomplete="off">
+  </p>
+
+  <h3 class="f3 b lh-title mb3">{{ $heading }}</h3>
+
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="{{ $formName }}-name">{{ i18n "form_parent_name" }}</label>
+      <input id="{{ $formName }}-name" name="parent_name" type="text" autocomplete="name" required>
+    </div>
+    <div class="form-field">
+      <label for="{{ $formName }}-email">{{ i18n "form_email" }}</label>
+      <input id="{{ $formName }}-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="form-field">
+      <label for="{{ $formName }}-phone">{{ i18n "form_phone" }}</label>
+      <input id="{{ $formName }}-phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="form-field">
+      <label for="{{ $formName }}-age">{{ i18n "form_age" }}</label>
+      <select id="{{ $formName }}-age" name="student_age_band">
+        <option value="">{{ i18n "form_age_placeholder" }}</option>
+        <option value="3-7">{{ i18n "form_age_3_7" }}</option>
+        <option value="8-12">{{ i18n "form_age_8_12" }}</option>
+        <option value="13-17">{{ i18n "form_age_13_17" }}</option>
+        <option value="adult">{{ i18n "form_age_adult" }}</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="{{ $formName }}-class">{{ i18n "form_class" }}</label>
+      <select id="{{ $formName }}-class" name="class">
+        <option value="">{{ i18n "form_class_placeholder" }}</option>
+        {{ range .Site.Data.classes.classes }}
+          <option value="{{ .title }}">{{ .title }}</option>
+        {{ end }}
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="{{ $formName }}-lang">{{ i18n "form_language" }}</label>
+      <select id="{{ $formName }}-lang" name="language_preference">
+        <option value="en">{{ i18n "form_language_en" }}</option>
+        <option value="es"{{ if $isEs }} selected{{ end }}>{{ i18n "form_language_es" }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="{{ $formName }}-message">{{ i18n "form_message" }}</label>
+    <textarea id="{{ $formName }}-message" name="message" rows="6" required></textarea>
+  </div>
+
+  <div class="form-field form-consent">
+    <input id="{{ $formName }}-consent" name="consent" type="checkbox" value="yes" required>
+    <label for="{{ $formName }}-consent">{{ i18n "form_consent" }} <a href="{{ $consentUrl }}">{{ if $isEs }}Política de privacidad{{ else }}Privacy policy{{ end }}</a></label>
+  </div>
+
+  <p class="form-note">{{ if $isEs }}Por favor, no incluyas nombres, fechas de nacimiento ni fotos de menores.{{ else }}Please do not include child names, birthdates, or photos in this form.{{ end }}</p>
+
+  <button type="submit" class="btn btn-primary">{{ $submit }}</button>
+  <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+  <p class="form-error" data-form-error role="alert" hidden></p>
+</form>

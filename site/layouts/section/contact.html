@@ -24,7 +24,7 @@
 			{{ end }}
 		</div>
 
-		{{ partial "contact-form" . }}
+		{{ partial "form" (dict "formName" "contact" "heading" (cond (eq .Site.Language.Lang "es") "Envíanos un mensaje" "Send us a message") "submit" (i18n "form_submit") "Site" .Site) }}
 
 	</div>
 </div>

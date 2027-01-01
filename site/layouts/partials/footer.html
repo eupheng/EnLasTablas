@@ -14,34 +14,40 @@
     </div>
 
     <div>
-      <h2 class="site-footer__heading">Explore</h2>
+      <h2 class="site-footer__heading">{{ i18n "footer_explore" }}</h2>
       <ul class="footer-nav">
-        <li><a href="/">Home</a></li>
-        <li><a href="/classes/">Classes</a></li>
-        <li><a href="/schedule/">Schedule</a></li>
-        <li><a href="/events/">Events</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/donate/">Donate</a></li>
+        <li><a href="{{ if eq .Site.Language.Lang "es" }}/es/{{ else }}/{{ end }}">{{ i18n "footer_home" }}</a></li>
+        <li><a href="{{ i18n "path_classes" }}">{{ i18n "footer_classes" }}</a></li>
+        <li><a href="{{ i18n "path_schedule" }}">{{ i18n "footer_schedule" }}</a></li>
+        <li><a href="{{ i18n "path_events" }}">{{ i18n "footer_events" }}</a></li>
+        <li><a href="{{ i18n "path_about" }}">{{ i18n "footer_about" }}</a></li>
+        <li><a href="{{ i18n "path_contact" }}">{{ i18n "footer_contact_link" }}</a></li>
+        <li><a href="{{ i18n "path_donate" }}">{{ i18n "footer_donate" }}</a></li>
       </ul>
     </div>
 
     <div>
-      <h2 class="site-footer__heading">Visit &amp; contact</h2>
+      <h2 class="site-footer__heading">{{ i18n "footer_contact" }}</h2>
       <address class="footer-nap">
         <a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a><br>
         <a href="{{ $site.phoneHref }}">{{ $site.phone }}</a><br>
         <a href="mailto:{{ $site.email }}">{{ $site.email }}</a><br>
-        Hours: {{ $site.hours }}
+        {{ i18n "footer_hours" }}: {{ $site.hours }}
       </address>
       <p class="footer-ein">EIN {{ $site.ein }} &middot; {{ $site.nonprofitStatus }}</p>
-      <p><a href="/about/#board">Board of Directors</a></p>
-      <a href="/donate/" class="btn btn-donate">Donar / Donate</a>
+      <p><a href="{{ i18n "path_about" }}#board">{{ i18n "footer_board" }}</a></p>
+      <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ i18n "donate_button" }}</a>
     </div>
   </div>
 
   <div class="site-footer__bottom">
     <p>&copy; {{ now.Year }} {{ $site.legalName }} &middot; {{ $site.nonprofitStatus }} &middot; EIN {{ $site.ein }}</p>
+    <ul class="footer-legal">
+      <li><a href="{{ i18n "path_privacy" }}">{{ if eq .Site.Language.Lang "es" }}Privacidad{{ else }}Privacy{{ end }}</a></li>
+      <li><a href="{{ i18n "path_terms" }}">{{ if eq .Site.Language.Lang "es" }}Términos{{ else }}Terms{{ end }}</a></li>
+      <li><a href="{{ i18n "path_accessibility" }}">{{ if eq .Site.Language.Lang "es" }}Accesibilidad{{ else }}Accessibility{{ end }}</a></li>
+      <li><a href="{{ i18n "path_financials" }}">{{ if eq .Site.Language.Lang "es" }}Finanzas{{ else }}Financials{{ end }}</a></li>
+    </ul>
     <div class="footer-editor">
       <button type="button" class="btn btn-light" data-signin-open>Sign in</button>
       <span>Site editors: sign in to manage content.</span>
