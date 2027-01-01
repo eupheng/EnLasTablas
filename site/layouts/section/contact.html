@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ $site := .Site.Data.site }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
 
 <div class="ph3 bg-off-white">
 	<div class="center mw6 pv3">
@@ -11,20 +12,28 @@
 			{{ range .Params.contact_entries }}
 			<div class="contact-detail">
 				<h2 class="f5 b lh-title mb1 primary">{{ .heading }}</h2>
-				{{ if eq .heading "Address" }}
+				{{ if or (eq .heading "Address") (eq .heading "Dirección") }}
 					<p><a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a></p>
-				{{ else if eq .heading "Phone" }}
+				{{ else if or (eq .heading "Phone") (eq .heading "Teléfono") }}
 					<p><a href="{{ $site.phoneHref }}">{{ $site.phone }}</a></p>
-				{{ else if eq .heading "Email" }}
-					<p><a href="mailto:{{ $site.email }}">Click here to email: {{ $site.email }}</a></p>
+				{{ else if or (eq .heading "Email") (eq .heading "Correo electrónico") }}
+					<p><a href="mailto:{{ $site.email }}">{{ $site.email }}</a></p>
 				{{ else }}
 					<p>{{ .text }}</p>
 				{{ end }}
 			</div>
 			{{ end }}
+			{{ if $site.hours }}
+			<div class="contact-detail">
+				<h2 class="f5 b lh-title mb1 primary">{{ i18n "contact_hours" }}</h2>
+				<p>{{ $site.hours }}</p>
+			</div>
+			{{ end }}
+			{{/* TODO_CONTENT(studio-hours) — Hours entry omitted until real hours are confirmed */}}
 		</div>
 
-		{{ partial "form" (dict "formName" "contact" "heading" (cond (eq .Site.Language.Lang "es") "Envíanos un mensaje" "Send us a message") "submit" (i18n "form_submit") "Site" .Site) }}
+		{{ $formHeading := cond $isEs "Envíanos un mensaje" "Send us a message" }}
+		{{ partial "form" (dict "formName" "contact" "heading" $formHeading "submit" (i18n "form_submit") "Site" .Site) }}
 
 	</div>
 </div>

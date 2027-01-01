@@ -6,4 +6,4 @@ description: "Presentaciones, talleres y eventos comunitarios de En Las Tablas P
 image: /img/IMG_4872-scaled.jpg
 ---
 
-Presentaciones, talleres y eventos comunitarios en En Las Tablas. Explora el calendario y selecciona una fecha para ver qué está sucediendo. TODO_CONTENT_ES(events-editorial): confirmar la traducción de esta introducción.
+Presentaciones, talleres y eventos comunitarios en En Las Tablas.

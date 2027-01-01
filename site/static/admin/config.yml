@@ -19,6 +19,8 @@ collections: # A list of collections the CMS should be able to edit
     fields:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Event Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false}
+      - {label: "Start (ISO with Chicago offset)", name: "startsAt", widget: "string", hint: "Example: 2027-01-24T12:00:00-06:00"}
+      - {label: "Status", name: "status", widget: "select", options: ["confirmed", "tbc"], default: "tbc"}
       - {label: "Time", name: "time", widget: "string", required: false, hint: "Example: 6:00 PM"}
       - {label: "Location", name: "location", widget: "string", required: false}
       - {label: "Cost", name: "price", widget: "string", required: false, hint: "Example: Free or $10 suggested donation"}

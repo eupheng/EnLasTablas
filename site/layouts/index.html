@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $site := .Site.Data.site }}
 {{ $classes := .Site.Data.classes }}
+{{ $pricing := .Site.Data.pricing }}
 {{ $isEs := eq .Site.Language.Lang "es" }}
 {{ $heroImg := printf "/.netlify/images?url=%s&w=1600&fm=avif&q=70" (.Params.image | default "/img/IMG_4872-scaled.jpg") }}
 
@@ -8,8 +9,12 @@
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="hero__inner">
     <h1 class="hero__title">{{ .Title }}</h1>
-    <p class="hero__value">{{ i18n "home_note" }}</p>
-    {{ with .Params.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
+    <p class="hero__value">{{ i18n "home_note_prefix" }}${{ $pricing.amount }}{{ if $isEs }} la {{ $pricing.unitEs }}{{ else }} per {{ $pricing.unit }}{{ end }}.</p>
+    <div class="button-row hero__actions">
+      <a href="{{ i18n "path_contact" }}" class="btn btn-primary">{{ i18n "cta_reserve" }}</a>
+      <a href="{{ i18n "path_schedule" }}" class="btn">{{ i18n "cta_see_schedule" }}</a>
+      <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ i18n "cta_donate" }}</a>
+    </div>
   </div>
 </section>
 
@@ -20,7 +25,7 @@
     {{ partial "class-cards" $classes.classes }}
     <div class="button-row center-row mt4">
       <a href="{{ i18n "path_classes" }}" class="btn">{{ if $isEs }}Ver todas las clases{{ else }}See all classes{{ end }}</a>
-      <a href="{{ i18n "path_schedule" }}" class="btn btn-primary">{{ if $isEs }}Ver horario{{ else }}View schedule{{ end }}</a>
+      <a href="{{ i18n "path_schedule" }}" class="btn btn-primary">{{ i18n "cta_see_schedule" }}</a>
     </div>
   </div>
 </section>
@@ -28,7 +33,7 @@
 <section class="pv4 ph3">
   <div class="mw7 center">
     <h2 class="f2 b lh-title mb3">{{ if $isEs }}Lo que dicen las familias{{ else }}What families say{{ end }}</h2>
-    {{ partial "blockquote" $site.testimonial }}
+    {{ $quote := $site.testimonial }}{{ if $isEs }}{{ $quote = dict "quote" $site.testimonial.quoteEs "author" $site.testimonial.authorEs }}{{ end }}{{ partial "blockquote" $quote }}
   </div>
 </section>
 
@@ -36,9 +41,10 @@
   <div class="mw7 center">
     <h2 class="f2 b lh-title mb3">{{ if $isEs }}Confianza comunitaria{{ else }}Community trust{{ end }}</h2>
     <ul class="trust-list">
-      <li><strong>EIN {{ $site.ein }}</strong><span>{{ $site.nonprofitStatus }} nonprofit</span></li>
+      <li><strong>EIN {{ $site.ein }}</strong><span>{{ $site.nonprofitStatus }} {{ if $isEs }}sin fines de lucro{{ else }}nonprofit{{ end }}</span></li>
       <li><strong>{{ if $isEs }}Junta Directiva{{ else }}Board of Directors{{ end }}</strong><span><a href="{{ i18n "path_about" }}#board">{{ if $isEs }}Conoce la junta{{ else }}Meet the board{{ end }}</a></span></li>
-      <li><strong>{{ if $isEs }}Patrocinadores{{ else }}Sponsors{{ end }}</strong><span>{{ $site.sponsors }}</span></li>
+      {{ if $site.sponsors }}<li><strong>{{ if $isEs }}Patrocinadores{{ else }}Sponsors{{ end }}</strong><span>{{ $site.sponsors }}</span></li>{{ end }}
+      {{/* TODO_CONTENT(sponsors) — omit the Sponsors item until real names are confirmed */}}
     </ul>
   </div>
 </section>
@@ -48,17 +54,20 @@
     <h2 class="f2 b lh-title mb3">{{ if $isEs }}Visítanos{{ else }}Find us{{ end }}</h2>
     <div class="contact-grid">
       <div>
-        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Dirección{{ else }}Address{{ end }}</h3>
+        <h3 class="f4 b lh-title mb1">{{ i18n "contact_address" }}</h3>
         <p><a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a></p>
-        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Horario{{ else }}Hours{{ end }}</h3>
+        {{ if $site.hours }}
+        <h3 class="f4 b lh-title mb1">{{ i18n "contact_hours" }}</h3>
         <p>{{ $site.hours }}</p>
-        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Teléfono{{ else }}Phone{{ end }}</h3>
+        {{ end }}
+        {{/* TODO_CONTENT(studio-hours) — hours block omitted until real hours are confirmed */}}
+        <h3 class="f4 b lh-title mb1">{{ i18n "contact_phone" }}</h3>
         <p><a href="{{ $site.phoneHref }}">{{ $site.phone }}</a></p>
-        <h3 class="f4 b lh-title mb1">{{ if $isEs }}Correo electrónico{{ else }}Email{{ end }}</h3>
+        <h3 class="f4 b lh-title mb1">{{ i18n "contact_email" }}</h3>
         <p><a href="mailto:{{ $site.email }}">{{ $site.email }}</a></p>
         <div class="button-row">
-          <a href="{{ i18n "path_contact" }}" class="btn btn-primary">{{ if $isEs }}Contáctanos{{ else }}Contact us{{ end }}</a>
-          <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
+          <a href="{{ i18n "path_contact" }}" class="btn btn-primary">{{ i18n "cta_message" }}</a>
+          <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ i18n "cta_donate" }}</a>
         </div>
       </div>
       <div class="map-embed">

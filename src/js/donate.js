@@ -23,7 +23,10 @@ function initDonate() {
     const isMonthly = Boolean(monthly && monthly.checked);
 
     if (summary) {
-      summary.textContent = `Selected: $${amount} ${isMonthly ? "monthly" : "one-time"} — ${label}`;
+      const isEs = (document.documentElement.lang || "en").startsWith("es");
+      summary.textContent = isEs
+        ? `Seleccionado: $${amount} ${isMonthly ? "mensual" : "una vez"} — ${label}`
+        : `Selected: $${amount} ${isMonthly ? "monthly" : "one-time"} — ${label}`;
     }
 
     try {

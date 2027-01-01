@@ -1,15 +1,20 @@
 {{ define "main" }}
 {{ $isEs := eq .Site.Language.Lang "es" }}
+{{ $starts := .Params.startsAt }}
 
 {{ partial "jumbotron" (dict "imageUrl" (.Params.image | default "/img/IMG_4872-scaled.jpg") "title" .Title "subtitle" (.Date.Format "Monday, January 2, 2006")) }}
 
 <div class="mw7 center ph3 pv4">
 
-  {{ if not .Params.confirmed }}
-  <p><span class="badge badge-tbc">Por confirmar / TBC</span></p>
+  {{ if ne .Params.status "confirmed" }}
+  <p><span class="badge badge-tbc">{{ i18n "tbc" }}</span></p>
   {{ end }}
 
   <div class="flex-ns flex-wrap mb4">
+    <div class="w-50-ns ph2-ns mb3">
+      <h2 class="f5 b lh-title mb1 primary">{{ if $isEs }}Fecha{{ else }}Date{{ end }}</h2>
+      <p class="mb0"><time datetime="{{ $starts }}">{{ .Date.Format "Monday, January 2, 2006" }}{{ with .Params.time }} &bull; {{ . }}{{ end }}</time></p>
+    </div>
     {{ with .Params.time }}
       <div class="w-50-ns ph2-ns mb3">
         <h2 class="f5 b lh-title mb1 primary">{{ if $isEs }}Hora{{ else }}Time{{ end }}</h2>
@@ -34,7 +39,7 @@
 
   <div class="button-row center-row mt4">
     <a href="{{ i18n "path_events" }}" class="btn">{{ if $isEs }}Volver a eventos{{ else }}Back to events{{ end }}</a>
-    <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ if $isEs }}Donar{{ else }}Donate{{ end }}</a>
+    <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ i18n "cta_donate" }}</a>
   </div>
 
 </div>

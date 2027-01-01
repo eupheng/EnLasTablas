@@ -4,11 +4,11 @@
   NODE_VERSION = "22"
 
 [build]
-  command = "yarn build"
+  command = "yarn build && node scripts/generate-sitemap.mjs && node scripts/assert-clean.mjs"
   publish = "dist"
 
 [context.deploy-preview]
-  command = "yarn build:preview"
+  command = "yarn build:preview && node scripts/generate-sitemap.mjs && node scripts/assert-clean.mjs"
 
 [dev]
   framework = "hugo"
@@ -107,11 +107,6 @@
   status = 301
 
 [[redirects]]
-  from = "/events/"
-  to = "/events"
-  status = 301
-
-[[redirects]]
   from = "/event/:slug"
   to = "/events/:slug/"
   status = 301
@@ -120,6 +115,17 @@
   from = "/event/:slug/"
   to = "/events/:slug/"
   status = 301
+
+[[redirects]]
+  from = "/event/*"
+  to = "/"
+  status = 410
+
+[[redirects]]
+  from = "/?author=:id"
+  to = "/"
+  status = 410
+  force = true
 
 # ---------------------------------------------------------------------------
 # Template demo blog + WordPress residue -> gone (410)

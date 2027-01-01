@@ -6,6 +6,4 @@ description: "Horario semanal de clases de En Las Tablas Performing Arts: días,
 image: /img/IMG_4872-scaled.jpg
 ---
 
-A continuación encontrarás los días, edades, precios e instructores de cada clase. La mayoría de las clases cuestan $35 por sesión. Contáctanos para confirmar un día de clase o un instructor.
-
-Los artículos marcados con `TODO_CONTENT` están pendientes de confirmación por la dirección del programa. TODO_CONTENT_ES(schedule-review): revisar esta traducción con la dirección.
+A continuación encontrarás los días, edades, precios e instructores de cada clase. Contáctanos para confirmar un día de clase o un instructor.

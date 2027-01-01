@@ -25,10 +25,10 @@
       </a>
 
       {{ if $showLangToggle }}
-      <div class="lang-switch" aria-label="Language">
-        <a href="{{ $enUrl }}" lang="en" hreflang="en-US"{{ if not $isEs }} aria-current="true"{{ end }}>{{ $enLabel }}</a>
+      <div class="lang-switch" role="group" aria-label="{{ if $isEs }}Idioma{{ else }}Language{{ end }}">
+        <a href="{{ $enUrl }}" lang="en" hreflang="en-US" aria-label="{{ i18n "lang_switch_to_en" }}"{{ if not $isEs }} aria-current="true"{{ end }}>{{ $enLabel }}</a>
         <span aria-hidden="true">|</span>
-        <a href="{{ $esUrl }}" lang="es" hreflang="es-419"{{ if $isEs }} aria-current="true"{{ end }}>{{ $esLabel }}</a>
+        <a href="{{ $esUrl }}" lang="es" hreflang="es-419" aria-label="{{ i18n "lang_switch_to_es" }}"{{ if $isEs }} aria-current="true"{{ end }}>{{ $esLabel }}</a>
       </div>
       {{ end }}
 
@@ -52,6 +52,7 @@
   {{ $events := i18n "path_events" }}
   {{ $about := i18n "path_about" }}
   {{ $donate := i18n "path_donate" }}
+  {{ $contact := i18n "path_contact" }}
   <nav id="primary-nav" class="primary-nav" aria-label="{{ if $isEs }}Principal{{ else }}Primary{{ end }}">
     <ul class="nav-menu">
       <li><a href="{{ $classes }}"{{ if hasPrefix $p $classes }} aria-current="page"{{ end }}>{{ i18n "nav_classes" }}</a></li>
@@ -59,10 +60,11 @@
       <li><a href="{{ $events }}"{{ if hasPrefix $p $events }} aria-current="page"{{ end }}>{{ i18n "nav_events" }}</a></li>
       <li><a href="{{ $about }}"{{ if hasPrefix $p $about }} aria-current="page"{{ end }}>{{ i18n "nav_about" }}</a></li>
       <li><a href="{{ $donate }}"{{ if hasPrefix $p $donate }} aria-current="page"{{ end }}>{{ i18n "nav_donate" }}</a></li>
+      <li><a href="{{ $contact }}"{{ if hasPrefix $p $contact }} aria-current="page"{{ end }}>{{ i18n "nav_contact" }}</a></li>
       {{ if $showLangToggle }}
-      <li class="nav-menu__lang" aria-label="{{ if $isEs }}Idioma{{ else }}Language{{ end }}">
-        <a href="{{ $enUrl }}" lang="en" hreflang="en-US"{{ if not $isEs }} aria-current="true"{{ end }}>{{ $enLabel }}</a>
-        <a href="{{ $esUrl }}" lang="es" hreflang="es-419"{{ if $isEs }} aria-current="true"{{ end }}>{{ $esLabel }}</a>
+      <li class="nav-menu__lang" role="group" aria-label="{{ if $isEs }}Idioma{{ else }}Language{{ end }}">
+        <a href="{{ $enUrl }}" lang="en" hreflang="en-US" aria-label="{{ i18n "lang_switch_to_en" }}"{{ if not $isEs }} aria-current="true"{{ end }}>{{ $enLabel }}</a>
+        <a href="{{ $esUrl }}" lang="es" hreflang="es-419" aria-label="{{ i18n "lang_switch_to_es" }}"{{ if $isEs }} aria-current="true"{{ end }}>{{ $esLabel }}</a>
       </li>
       {{ end }}
     </ul>

@@ -1,7 +1,9 @@
 ---
 title: "Winter Community Showcase"
 date: 2026-12-05
-confirmed: false
+startsAt: "2026-12-05T18:00:00-06:00"
+status: "confirmed"
+confirmed: true
 time: "6:00 PM"
 location: "ELTPA Studio, 4111 W Armitage Ave"
 price: "Free"
