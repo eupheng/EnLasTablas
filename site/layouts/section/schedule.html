@@ -1,0 +1,41 @@
+{{ define "main" }}
+
+{{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
+
+<div class="mw7 center ph3 pv4">
+  {{ .Content }}
+
+  <div class="table-scroll">
+    <table class="schedule-table">
+      <caption>Weekly class schedule: day, class, ages, price, and instructor</caption>
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">Class</th>
+          <th scope="col">Ages</th>
+          <th scope="col">Price</th>
+          <th scope="col">Instructor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range .Site.Data.classes.classes }}
+        <tr>
+          <th scope="row" data-label="Day">{{ .days }}</th>
+          <td data-label="Class">{{ .title }}</td>
+          <td data-label="Ages">{{ .ages }}</td>
+          <td data-label="Price">{{ .price }} {{ .priceUnit }}</td>
+          <td data-label="Instructor">{{ .instructor }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="button-row center-row mt4">
+    <a href="/classes/" class="btn">See class details</a>
+    <a href="/contact/" class="btn btn-primary">Ask about enrollment</a>
+    <a href="/donate/" class="btn btn-donate">Donate</a>
+  </div>
+</div>
+
+{{ end }}

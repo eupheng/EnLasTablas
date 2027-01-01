@@ -1,34 +1,39 @@
-describe("empty spec", () => {
+describe("site navigation", () => {
   beforeEach(() => {
     cy.visit("/");
   });
 
-  it("opens the index page", () => {
-    cy.get("h1").contains("Great coffee with a conscience");
+  it("opens the homepage with primary CTAs and nav", () => {
+    cy.get("h1").should("exist");
+    cy.get('a[href="/classes/"]').should("exist");
+    cy.get('a[href="/schedule/"]').should("exist");
+    cy.get('a[href="/donate/"]').should("exist");
+    cy.contains("Donar / Donate").should("exist");
   });
 
-  it("navigates to the product page", () => {
-    cy.get('a[href="/products"]').eq(0).click();
-    cy.url().should("include", "/products");
-    cy.get("h1").contains(/Our Coffee/i);
+  it("navigates to the classes page", () => {
+    cy.get('a[href="/classes/"]').first().click();
+    cy.url().should("include", "/classes");
+    cy.get("h1").contains(/Classes/i);
   });
 
-  it("navigates to the values page", () => {
-    cy.get('a[href="/values"]').eq(0).click();
-    cy.url().should("include", "/values");
-    cy.get("h1").contains(/Values/i);
+  it("navigates to the about page", () => {
+    cy.get('a[href="/about/"]').first().click();
+    cy.url().should("include", "/about");
+    cy.get("h1").contains(/About/i);
+    cy.get("ul.board-list").should("exist");
   });
 
-  it("navigates to the blog page", () => {
-    cy.get('a[href="/post"]').eq(0).click();
-    cy.url().should("include", "/post");
-    cy.get("h1").contains(/Latest Stories/i);
-  });
-});
+  it("renders events, schedule, and donate pages", () => {
+    cy.visit("/events/");
+    cy.get("h1").contains(/Events/i);
+    cy.contains("Por confirmar / TBC").should("exist");
 
-describe("validate blog", () => {
-  it("should have only 3 blog posts by default", () => {
-    cy.visit("/post");
-    cy.get("ul#blog-list li").should("have.length", 3);
+    cy.visit("/schedule/");
+    cy.get("table.schedule-table").should("exist");
+
+    cy.visit("/donate/");
+    cy.get("h1").contains(/Donate/i);
+    cy.get("[data-donate-form]").should("exist");
   });
 });

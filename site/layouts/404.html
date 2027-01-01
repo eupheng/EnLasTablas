@@ -1,6 +1,13 @@
 {{ define "main" }}
-
-<h1>Nothing Here...</h1>
-<h3><a href="{{ "/" | relURL }}">Go Home</a></h3>
-
+{{ $site := .Site.Data.site }}
+<section class="page-section mw7 center ph3 pv4">
+  <h1 class="f2 b lh-title mb3">Page not found</h1>
+  <p>Sorry, we couldn't find that page. Check the class schedule, call us, or support our programs.</p>
+  <div class="button-row">
+    <a href="/schedule/" class="btn btn-primary">View the schedule</a>
+    <a href="{{ $site.phoneHref }}" class="btn">Call {{ $site.phone }}</a>
+    <a href="/donate/" class="btn btn-donate">Donar / Donate</a>
+  </div>
+  <p class="mt4">Or go back to the <a href="/">home page</a>.</p>
+</section>
 {{ end }}

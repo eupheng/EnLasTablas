@@ -4,6 +4,10 @@
 
 <div class="mw7 center ph3 pv4">
 
+  {{ if not .Params.confirmed }}
+  <p><span class="badge badge-tbc">Por confirmar / TBC</span></p>
+  {{ end }}
+
   <div class="flex-ns flex-wrap mb4">
     {{ with .Params.time }}
       <div class="w-50-ns ph2-ns mb3">
@@ -27,8 +31,9 @@
 
   {{ .Content }}
 
-  <div class="tc mt4">
-    <a href="/events" class="btn raise">Back to events</a>
+  <div class="button-row center-row mt4">
+    <a href="/events/" class="btn">Back to events</a>
+    <a href="/donate/" class="btn btn-donate">Donate</a>
   </div>
 
 </div>

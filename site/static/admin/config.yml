@@ -66,7 +66,7 @@ collections: # A list of collections the CMS should be able to edit
             fields:
               - {label: "Heading", name: "heading", widget: "string"}
               - {label: "Text", name: "text", widget: "text"}
-      - file: "site/content/values/_index.md"
+      - file: "site/content/about/_index.md"
         label: "About Page"
         name: "values"
         fields:
@@ -92,7 +92,7 @@ collections: # A list of collections the CMS should be able to edit
                 fields:
                   - {label: "Name", name: "name", widget: "string"}
                   - {label: "Role", name: "role", widget: "string"}
-      - file: "site/content/products/_index.md"
+      - file: "site/content/classes/_index.md"
         label: "Classes Page"
         name: "products"
         fields:
@@ -210,15 +210,3 @@ collections: # A list of collections the CMS should be able to edit
                 name: "images"
                 widget: "list"
                 field: {label: "Image", name: "image", widget: "image"}
-  - name: "post"
-    label: "Blog Posts"
-    label_singular: "Blog Post"
-    folder: "site/content/post"
-    path: "{{slug}}/index"
-    create: true
-    fields:
-      - {label: "Title", name: "title", widget: "string"}
-      - {label: "Publish Date", name: "date", widget: "datetime"}
-      - {label: "Intro Blurb", name: "description", widget: "text"}
-      - {label: "Image", name: "image", widget: "image", required: false}
-      - {label: "Body", name: "body", widget: "markdown"}

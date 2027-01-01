@@ -1,31 +1,41 @@
-<nav data-nav class="flex justify-between items-center center bg-white divider-grey relative">
+{{ $site := .Site.Data.site }}
+{{ $p := .RelPermalink }}
+<header class="site-header" data-nav>
+  <div class="site-header__bar">
+    <a href="/" class="site-header__logo" aria-label="En Las Tablas Performing Arts home">
+      <img src="/img/logo.png" alt="En Las Tablas Performing Arts" width="200" height="44">
+    </a>
 
-	<!-- Logo -->
-	<a href="/" class="pa3 db mr4 flex-none">
-		<img src="/img/logo.png" alt="En Las Tablas" class="br0 db mb0" style="max-width: 55vw; max-height: 36px; width: auto; height: auto;">
-	</a>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href="{{ $site.phoneHref }}" aria-label="Call En Las Tablas at {{ $site.phone }}">
+        {{ $site.phone }}
+      </a>
 
-	<!-- Primary Nav -->
-	<div data-mobile-menu class="mobile-menu-container">
-		<svg viewBox="0 0 100 80" width="40" height="25" class="mobile-menu-icon">
-			<rect class="menu-icon-top mobile-menu-inner" width="100" height="8"></rect>
-			<rect class="menu-icon-middle mobile-menu-inner" y="30" width="100" height="8"></rect>
-			<rect class="menu-icon-bottom mobile-menu-inner" y="60" width="100" height="8"></rect>
-		</svg>
-	</div>
+      <div class="lang-switch" aria-label="Language">
+        <a href="/" lang="en" hreflang="en"{{ if not (hasPrefix $p "/es/") }} aria-current="true"{{ end }}>EN</a>
+        <span aria-hidden="true">|</span>
+        <a href="/es/" lang="es" hreflang="es"{{ if hasPrefix $p "/es/" }} aria-current="true"{{ end }}>ES</a>
+      </div>
 
-	<ul class="flex b grey-3 nav-menu">
-		<li><a href="/" class="pa3 no-underline db">Home</a></li>
+      <a href="/donate/" class="btn btn-donate">Donar / Donate</a>
 
-		<li><a href="/values" class="pa3 no-underline db">About</a></li>
+      <button type="button" class="mobile-menu-button" data-mobile-menu aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <svg viewBox="0 0 100 80" width="28" height="22" aria-hidden="true" focusable="false">
+          <rect class="menu-icon-top mobile-menu-inner" width="100" height="10"></rect>
+          <rect class="menu-icon-middle mobile-menu-inner" y="35" width="100" height="10"></rect>
+          <rect class="menu-icon-bottom mobile-menu-inner" y="70" width="100" height="10"></rect>
+        </svg>
+      </button>
+    </div>
+  </div>
 
-		<li><a href="/products" class="pa3 no-underline db">Classes</a></li>
-
-		<li><a href="/events" class="pa3 no-underline db">Events</a></li>
-
-		<li><a href="/support" class="pa3 no-underline db">Support</a></li>
-
-		<li><a href="/contact" class="pa3 no-underline db">Contact</a></li>
-	</ul>
-
-</nav>
+  <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+    <ul class="nav-menu">
+      <li><a href="/classes/"{{ if or (eq $p "/classes/") (hasPrefix $p "/classes/") }} aria-current="page"{{ end }}>Clases</a></li>
+      <li><a href="/schedule/"{{ if or (eq $p "/schedule/") (hasPrefix $p "/schedule/") }} aria-current="page"{{ end }}>Horario</a></li>
+      <li><a href="/events/"{{ if or (eq $p "/events/") (hasPrefix $p "/events/") }} aria-current="page"{{ end }}>Eventos</a></li>
+      <li><a href="/about/"{{ if or (eq $p "/about/") (hasPrefix $p "/about/") }} aria-current="page"{{ end }}>Nosotros</a></li>
+      <li><a href="/donate/"{{ if or (eq $p "/donate/") (hasPrefix $p "/donate/") }} aria-current="page"{{ end }}>Donar</a></li>
+    </ul>
+  </nav>
+</header>

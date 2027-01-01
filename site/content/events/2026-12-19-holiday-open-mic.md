@@ -1,6 +1,7 @@
 ---
 title: "Holiday Open Mic"
 date: 2026-12-19
+confirmed: false
 time: "4:00 PM"
 location: "ELTPA Studio, 4111 W Armitage Ave"
 price: "Free"

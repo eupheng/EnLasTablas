@@ -1,6 +1,7 @@
 ---
-title: "Our Classes"
-type: products
+title: "Classes"
+type: classes
+description: "Dance, theatre, and music classes for children, teens, and adults in Hermosa, Chicago, from $35 per session."
 image: /img/IMG_4872-scaled.jpg
 intro:
   heading: "What We Offer"

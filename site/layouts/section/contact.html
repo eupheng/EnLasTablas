@@ -1,18 +1,26 @@
 {{ define "main" }}
+{{ $site := .Site.Data.site }}
 
 <div class="ph3 bg-off-white">
 	<div class="center mw6 pv3">
-
-		<img src="{{ .Params.logo }}" alt="En Las Tablas" class="db center pv4" style="max-width: 320px; height: auto;">
+		<h1 class="f2 b lh-title mb3">{{ .Title }}</h1>
 
 		{{ .Content }}
 
-		<div class="flex-ns mb3">
-	        	{{ range .Params.contact_entries }}
-				<div>
-					<h4 class="f4 b lh-title mb2 primary">{{ .heading }}</h4>
+		<div class="contact-details">
+			{{ range .Params.contact_entries }}
+			<div class="contact-detail">
+				<h2 class="f5 b lh-title mb1 primary">{{ .heading }}</h2>
+				{{ if eq .heading "Address" }}
+					<p><a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a></p>
+				{{ else if eq .heading "Phone" }}
+					<p><a href="{{ $site.phoneHref }}">{{ $site.phone }}</a></p>
+				{{ else if eq .heading "Email" }}
+					<p><a href="mailto:{{ $site.email }}">Click here to email: {{ $site.email }}</a></p>
+				{{ else }}
 					<p>{{ .text }}</p>
-				</div>
+				{{ end }}
+			</div>
 			{{ end }}
 		</div>
 

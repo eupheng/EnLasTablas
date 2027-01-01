@@ -1,6 +1,7 @@
 ---
 title: "Family Dance Day"
 date: 2027-01-24
+confirmed: false
 time: "12:00 PM"
 location: "ELTPA Studio, 4111 W Armitage Ave"
 price: "Free"

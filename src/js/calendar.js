@@ -78,6 +78,15 @@ function createEventCard(event) {
     description.textContent = event.description;
     card.appendChild(description);
   }
+  if (event.confirmed === false) {
+    const badge = document.createElement("p");
+    badge.className = "mb0";
+    const span = document.createElement("span");
+    span.className = "badge badge-tbc";
+    span.textContent = "Por confirmar / TBC";
+    badge.appendChild(span);
+    card.appendChild(badge);
+  }
 
   return card;
 }

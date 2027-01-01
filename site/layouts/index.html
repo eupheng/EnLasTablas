@@ -1,11 +1,74 @@
 {{ define "main" }}
+{{ $site := .Site.Data.site }}
+{{ $classes := .Site.Data.classes }}
 
-{{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title "subtitle" .Params.subtitle) }}
+<section class="hero" style="background-image: url('{{ .Params.image }}')">
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <h1 class="hero__title">{{ .Title }}</h1>
+    <p class="hero__value">Bilingual dance, theatre, and music classes for ages 3 to adult in Hermosa, Chicago — from $35 per session.</p>
+    <div class="button-row hero__ctas">
+      <a class="btn btn-primary" href="/classes/">Enroll</a>
+      <a class="btn" href="/schedule/">Schedule</a>
+      <a class="btn btn-donate" href="/donate/">Donate</a>
+    </div>
+    {{ with .Params.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
+  </div>
+</section>
 
-{{ partial "short-text" .Params.blurb}}
+<section class="bg-off-white pv4">
+  <div class="ph3 mw7 center">
+    <h2 class="f2 b lh-title mb2">Our Classes</h2>
+    <p class="mb4 mw6">Affordable, welcoming performing arts classes for children, teens, and adults.</p>
+    {{ partial "class-cards" $classes.classes }}
+    <div class="button-row center-row mt4">
+      <a href="/classes/" class="btn">See all classes</a>
+      <a href="/schedule/" class="btn btn-primary">View schedule</a>
+    </div>
+  </div>
+</section>
 
-{{ partial "classes-grid" .Params.classes }}
+<section class="pv4 ph3">
+  <div class="mw7 center">
+    <h2 class="f2 b lh-title mb3">What families say</h2>
+    {{ partial "blockquote" $site.testimonial }}
+  </div>
+</section>
 
-{{ partial "text-and-image" (dict "heading" .Params.values.heading "text" .Params.values.text "buttonText" "Read more" "buttonLink" "/values") }}
+<section class="trust-bar pv4 ph3">
+  <div class="mw7 center">
+    <h2 class="f2 b lh-title mb3">Community trust</h2>
+    <ul class="trust-list">
+      <li><strong>EIN {{ $site.ein }}</strong><span>{{ $site.nonprofitStatus }} nonprofit</span></li>
+      <li><strong>Board of Directors</strong><span><a href="/about/#board">Meet the board</a></span></li>
+      <li><strong>Sponsors</strong><span>{{ $site.sponsors }}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pv4 ph3 bg-off-white">
+  <div class="mw7 center">
+    <h2 class="f2 b lh-title mb3">Find us</h2>
+    <div class="contact-grid">
+      <div>
+        <h3 class="f4 b lh-title mb1">Address</h3>
+        <p><a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a></p>
+        <h3 class="f4 b lh-title mb1">Hours</h3>
+        <p>{{ $site.hours }}</p>
+        <h3 class="f4 b lh-title mb1">Phone</h3>
+        <p><a href="{{ $site.phoneHref }}">{{ $site.phone }}</a></p>
+        <h3 class="f4 b lh-title mb1">Email</h3>
+        <p><a href="mailto:{{ $site.email }}">{{ $site.email }}</a></p>
+        <div class="button-row">
+          <a href="/contact/" class="btn btn-primary">Contact us</a>
+          <a href="/donate/" class="btn btn-donate">Donate</a>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe title="Map showing En Las Tablas Performing Arts at {{ $site.address.full }}" src="https://www.openstreetmap.org/export/embed.html?bbox=-87.734559%2C41.912929%2C-87.724559%2C41.920929&amp;layer=mapnik&amp;marker=41.916929%2C-87.729559" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
 
 {{ end }}

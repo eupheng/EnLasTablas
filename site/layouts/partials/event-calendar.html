@@ -9,6 +9,7 @@
     "price" (.Params.price | default "")
     "description" (.Params.description | default "")
     "image" (.Params.image | default "")
+    "confirmed" (.Params.confirmed | default false)
     "url" .RelPermalink
   ) }}
 {{ end }}
@@ -49,6 +50,7 @@
       {{ range $events }}
         <a href="{{ .url }}" class="calendar-event">
           <p class="f5 b lh-title mb1">{{ .title }}</p>
+          {{ if not .confirmed }}<p class="mb1"><span class="badge badge-tbc">Por confirmar / TBC</span></p>{{ end }}
           <p class="mb1">{{ .label }}{{ with .time }} &bull; {{ . }}{{ end }}</p>
           {{ with .location }}<p class="mb0">{{ . }}</p>{{ end }}
         </a>

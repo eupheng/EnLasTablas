@@ -1,5 +1,6 @@
 ---
 title: "En Las Tablas Performing Arts"
+description: "Bilingual dance, theatre, and music classes for ages 3 to adult in Hermosa, Chicago — from $35 per session. En Las Tablas Performing Arts, a 501(c)(3) nonprofit."
 subtitle: "Bilingual/Bicultural Arts Education for All Ages in Chicago"
 image: /img/IMG_4872-scaled.jpg
 blurb:
