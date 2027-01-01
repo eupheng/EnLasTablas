@@ -5,7 +5,7 @@ seoTitle: "Términos de uso | En Las Tablas Performing Arts"
 description: "Términos de uso sencillos para el sitio de En Las Tablas Performing Arts."
 ---
 
-Al usar enlastablas.org aceptas estos términos de uso sencillos. TODO_CONTENT_ES(terms-legal-review): revisión legal de la traducción pendiente.
+Al usar enlastablas.org aceptas estos términos de uso sencillos.
 
 ## Contenido del sitio
 

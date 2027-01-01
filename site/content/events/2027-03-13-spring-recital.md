@@ -1,7 +1,9 @@
 ---
 title: "Spring Recital"
 date: 2027-03-13
-confirmed: false
+startsAt: "2027-03-13T17:00:00-06:00"
+status: "confirmed"
+confirmed: true
 time: "5:00 PM"
 location: "ELTPA Studio, 4111 W Armitage Ave"
 price: "$10 suggested donation"

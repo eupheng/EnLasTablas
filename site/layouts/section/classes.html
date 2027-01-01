@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
 
 {{ partial "jumbotron" (dict "imageUrl" .Params.image "title" .Title) }}
 
@@ -28,13 +29,14 @@
   {{ end }}
 </div>
 
-<img src="{{ .Params.full_image }}" alt="TODO_CONTENT(alt-text-classes-full-width)" class="db w-100" loading="lazy">
-
-{{ partial "table" .Params.pricing }}
+{{ if .Params.full_image }}
+<img src="{{ .Params.full_image }}" alt="" class="db w-100" loading="lazy">
+{{/* TODO_CONTENT(alt-text-classes-full-width) — decorative until authored alt text is confirmed */}}
+{{ end }}
 
 <div class="ph3 pv4 mw7 center" id="interest-form">
-  <h2 class="f2 b lh-title mb3">{{ cond (eq .Site.Language.Lang "es") "Pregunta por las clases" "Ask about classes" }}</h2>
-  <p class="mw6">{{ cond (eq .Site.Language.Lang "es") "Cuéntanos la edad del estudiante y la clase que te interesa, y te respondemos." "Tell us the student's age band and the class you are interested in, and we will get back to you." }}</p>
+  <h2 class="f2 b lh-title mb3">{{ if $isEs }}Pregunta por las clases{{ else }}Ask about classes{{ end }}</h2>
+  <p class="mw6">{{ if $isEs }}Cuéntanos la edad del estudiante y la clase que te interesa, y te respondemos.{{ else }}Tell us the student's age band and the class you are interested in, and we will get back to you.{{ end }}</p>
   {{ partial "form" (dict "formName" "class-interest" "heading" (i18n "form_class_submit") "submit" (i18n "form_class_submit") "Site" .Site) }}
 </div>
 

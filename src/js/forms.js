@@ -4,31 +4,67 @@ function initForms() {
     return;
   }
 
+  const params = new URLSearchParams(window.location.search);
+  const classParam = params.get("class");
+
   forms.forEach((form) => {
     const status = form.querySelector("[data-form-status]");
     const errorEl = form.querySelector("[data-form-error]");
     const submit = form.querySelector("button[type=submit]");
-    const lang = document.documentElement.lang || "en";
-    const isEs = lang.startsWith("es");
-    const successText = isEs
-      ? "¡Gracias! Recibimos tu mensaje y te contactaremos pronto."
-      : "Thank you! We received your message and will be in touch soon.";
-    const errorText = isEs
-      ? "Algo salió mal. Por favor llama al (773) 805-4325."
-      : "Something went wrong. Please call us at (773) 805-4325.";
+    const classSelect = form.querySelector("[data-class-select]");
+    const classPrefill = form.querySelector("[data-class-prefill]");
+    const successText = form.dataset.success || "Thank you! We received your message and will be in touch soon.";
+    const sendErrorText = form.dataset.error || "Something went wrong. Please call us at (773) 805-4325.";
+    const invalidText = form.dataset.invalid || "Please correct the marked fields.";
+
+    if (classParam && classSelect) {
+      const option = Array.from(classSelect.options).find((opt) => opt.value === classParam);
+      if (option) {
+        classSelect.value = classParam;
+        if (classPrefill) {
+          classPrefill.value = option.textContent.trim();
+        }
+      }
+    }
+
+    if (classSelect && classPrefill) {
+      classSelect.addEventListener("change", () => {
+        const option = classSelect.options[classSelect.selectedIndex];
+        classPrefill.value = classSelect.value && option ? option.textContent.trim() : "";
+      });
+    }
+
+    const clearFieldError = (field) => {
+      field.removeAttribute("aria-invalid");
+    };
+    form.querySelectorAll("input, select, textarea").forEach((field) => {
+      field.addEventListener("input", () => clearFieldError(field));
+      field.addEventListener("change", () => clearFieldError(field));
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) {
-        return;
-      }
-
       if (status) {
         status.hidden = true;
       }
       if (errorEl) {
         errorEl.hidden = true;
       }
+
+      if (!form.reportValidity()) {
+        const invalid = form.querySelector(":invalid");
+        if (invalid) {
+          invalid.setAttribute("aria-invalid", "true");
+          invalid.focus();
+        }
+        form.querySelectorAll(":invalid").forEach((field) => field.setAttribute("aria-invalid", "true"));
+        if (errorEl) {
+          errorEl.textContent = invalidText;
+          errorEl.hidden = false;
+        }
+        return;
+      }
+
       if (submit) {
         submit.disabled = true;
       }
@@ -45,6 +81,9 @@ function initForms() {
             throw new Error(`Form submission failed: ${response.status}`);
           }
           form.reset();
+          if (classPrefill) {
+            classPrefill.value = "";
+          }
           if (status) {
             status.textContent = successText;
             status.hidden = false;
@@ -52,7 +91,7 @@ function initForms() {
         })
         .catch(() => {
           if (errorEl) {
-            errorEl.textContent = errorText;
+            errorEl.textContent = sendErrorText;
             errorEl.hidden = false;
           }
         })

@@ -5,7 +5,7 @@ seoTitle: "Contacto | En Las Tablas Performing Arts"
 description: "Contacta a En Las Tablas Performing Arts en Chicago por teléfono, correo electrónico o mensaje."
 logo: "/img/logo.png"
 contact_entries:
-  - heading: "Directora del programa"
+  - heading: "Director del programa"
     text: "Maritza Nazario"
   - heading: "Dirección"
     text: "4111 W Armitage Ave, Fl 1, Chicago, IL 60639"
@@ -19,4 +19,4 @@ Nos encantaría saber de ti. Si tienes preguntas sobre clases, quieres ser volun
 
 ## Envíanos un mensaje
 
-Usa el formulario a continuación. TODO_CONTENT_ES(contact-copy-review): revisar esta traducción con la dirección.
+Usa el formulario a continuación.

@@ -2,8 +2,8 @@
 title: "Clases"
 type: classes
 url: /es/clases/
-seoTitle: "Clases de danza y teatro en Hermosa, Chicago | En Las Tablas"
-description: "Clases de danza, teatro y música para niños, adolescentes y adultos en Hermosa, Chicago, desde $35 por sesión."
+seoTitle: "Clases de danza, teatro y música | En Las Tablas Performing Arts"
+description: "Clases de danza, teatro y música para niños, adolescentes y adultos en Hermosa, Chicago, "
 image: /img/IMG_4872-scaled.jpg
 intro:
   heading: "Lo que ofrecemos"

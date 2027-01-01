@@ -1,28 +1,40 @@
 {{ $site := .Site.Data.site }}
+{{ $isEs := eq .Site.Language.Lang "es" }}
+{{ $p := .RelPermalink }}
+{{ $enUrl := "/" }}
+{{ $esUrl := "/es/" }}
+{{ range .AllTranslations }}
+  {{ if eq .Site.Language.Lang "en" }}{{ $enUrl = .RelPermalink }}{{ end }}
+  {{ if eq .Site.Language.Lang "es" }}{{ $esUrl = .RelPermalink }}{{ end }}
+{{ end }}
 <footer class="site-footer">
   <div class="site-footer__grid">
     <div>
       <img src="/img/logo-white.png" alt="En Las Tablas Performing Arts" class="site-footer__logo" width="260" height="52">
+      {{ if not $isEs }}
       <p class="site-footer__tagline">{{ .Site.Data.footer.title }}</p>
       <p>{{ .Site.Data.footer.blurb }}</p>
       <div class="footer-newsletter">{{ partial "newsletter-form" . }}</div>
+      {{ end }}
       <ul class="social-list">
         {{ range $site.socials }}
-          {{ partial "social-icon" (dict "link" .url "svg" .icon "alt" (printf "En Las Tablas on %s" .name)) }}
+          {{ partial "social-icon" (dict "link" .url "svg" .icon "alt" (printf "En Las Tablas — %s" .name)) }}
         {{ end }}
       </ul>
     </div>
 
     <div>
       <h2 class="site-footer__heading">{{ i18n "footer_explore" }}</h2>
-      <ul class="footer-nav">
-        <li><a href="{{ if eq .Site.Language.Lang "es" }}/es/{{ else }}/{{ end }}">{{ i18n "footer_home" }}</a></li>
-        <li><a href="{{ i18n "path_classes" }}">{{ i18n "footer_classes" }}</a></li>
-        <li><a href="{{ i18n "path_schedule" }}">{{ i18n "footer_schedule" }}</a></li>
-        <li><a href="{{ i18n "path_events" }}">{{ i18n "footer_events" }}</a></li>
-        <li><a href="{{ i18n "path_about" }}">{{ i18n "footer_about" }}</a></li>
-        <li><a href="{{ i18n "path_contact" }}">{{ i18n "footer_contact_link" }}</a></li>
-        <li><a href="{{ i18n "path_donate" }}">{{ i18n "footer_donate" }}</a></li>
+      <ul class="footer-nav footer-nav--row">
+        <li><a href="{{ i18n "path_classes" }}"{{ if hasPrefix $p (i18n "path_classes") }} aria-current="page"{{ end }}>{{ i18n "nav_classes" }}</a></li>
+        <li><a href="{{ i18n "path_schedule" }}"{{ if hasPrefix $p (i18n "path_schedule") }} aria-current="page"{{ end }}>{{ i18n "nav_schedule" }}</a></li>
+        <li><a href="{{ i18n "path_events" }}"{{ if hasPrefix $p (i18n "path_events") }} aria-current="page"{{ end }}>{{ i18n "nav_events" }}</a></li>
+        <li><a href="{{ i18n "path_about" }}"{{ if hasPrefix $p (i18n "path_about") }} aria-current="page"{{ end }}>{{ i18n "nav_about" }}</a></li>
+        <li><a href="{{ i18n "path_donate" }}"{{ if hasPrefix $p (i18n "path_donate") }} aria-current="page"{{ end }}>{{ i18n "nav_donate" }}</a></li>
+        <li><a href="{{ i18n "path_contact" }}"{{ if hasPrefix $p (i18n "path_contact") }} aria-current="page"{{ end }}>{{ i18n "nav_contact" }}</a></li>
+        <li><a href="{{ i18n "path_privacy" }}"{{ if hasPrefix $p (i18n "path_privacy") }} aria-current="page"{{ end }}>{{ i18n "footer_privacy" }}</a></li>
+        <li><a href="{{ i18n "path_accessibility" }}"{{ if hasPrefix $p (i18n "path_accessibility") }} aria-current="page"{{ end }}>{{ i18n "footer_accessibility" }}</a></li>
+        <li><a href="{{ i18n "path_financials" }}"{{ if hasPrefix $p (i18n "path_financials") }} aria-current="page"{{ end }}>{{ i18n "footer_financials" }}</a></li>
       </ul>
     </div>
 
@@ -32,48 +44,28 @@
         <a href="{{ $site.address.mapsUrl }}" rel="noopener">{{ $site.address.full }}</a><br>
         <a href="{{ $site.phoneHref }}">{{ $site.phone }}</a><br>
         <a href="mailto:{{ $site.email }}">{{ $site.email }}</a><br>
-        {{ i18n "footer_hours" }}: {{ $site.hours }}
+        {{ if $site.hours }}{{ i18n "footer_hours" }}: {{ $site.hours }}{{ end }}
+        {{/* TODO_CONTENT(studio-hours) — omitted until real hours are confirmed */}}
       </address>
       <p class="footer-ein">EIN {{ $site.ein }} &middot; {{ $site.nonprofitStatus }}</p>
+      <div class="footer-lang" role="group" aria-label="{{ if $isEs }}Idioma{{ else }}Language{{ end }}">
+        <a href="{{ $enUrl }}" lang="en" hreflang="en-US" aria-label="{{ i18n "lang_switch_to_en" }}"{{ if not $isEs }} aria-current="true"{{ end }}>EN</a>
+        <span aria-hidden="true">|</span>
+        <a href="{{ $esUrl }}" lang="es" hreflang="es-419" aria-label="{{ i18n "lang_switch_to_es" }}"{{ if $isEs }} aria-current="true"{{ end }}>ES</a>
+      </div>
       <p><a href="{{ i18n "path_about" }}#board">{{ i18n "footer_board" }}</a></p>
       <a href="{{ i18n "path_donate" }}" class="btn btn-donate">{{ i18n "donate_button" }}</a>
     </div>
   </div>
 
   <div class="site-footer__bottom">
-    <p>&copy; {{ now.Year }} {{ $site.legalName }} &middot; {{ $site.nonprofitStatus }} &middot; EIN {{ $site.ein }}</p>
+    <p>&copy; {{ now.Year }} {{ $site.legalName }}{{ if not $isEs }} &middot; EIN {{ $site.ein }}{{ end }}</p>
     <ul class="footer-legal">
-      <li><a href="{{ i18n "path_privacy" }}">{{ if eq .Site.Language.Lang "es" }}Privacidad{{ else }}Privacy{{ end }}</a></li>
-      <li><a href="{{ i18n "path_terms" }}">{{ if eq .Site.Language.Lang "es" }}Términos{{ else }}Terms{{ end }}</a></li>
-      <li><a href="{{ i18n "path_accessibility" }}">{{ if eq .Site.Language.Lang "es" }}Accesibilidad{{ else }}Accessibility{{ end }}</a></li>
-      <li><a href="{{ i18n "path_financials" }}">{{ if eq .Site.Language.Lang "es" }}Finanzas{{ else }}Financials{{ end }}</a></li>
+      <li><a href="{{ i18n "path_privacy" }}">{{ i18n "footer_privacy" }}</a></li>
+      <li><a href="{{ i18n "path_accessibility" }}">{{ i18n "footer_accessibility" }}</a></li>
+      <li><a href="{{ i18n "path_financials" }}">{{ i18n "footer_financials" }}</a></li>
+      <li><a href="{{ i18n "path_terms" }}">{{ i18n "footer_terms" }}</a></li>
     </ul>
-    <div class="footer-editor">
-      <button type="button" class="btn btn-light" data-signin-open>Sign in</button>
-      <span>Site editors: sign in to manage content.</span>
-    </div>
   </div>
 
-  <dialog class="signin-dialog" data-signin-dialog aria-labelledby="signin-title">
-    <form class="signin-form" data-signin-form novalidate>
-      <button type="button" class="signin-close" data-signin-close aria-label="Close sign in">&times;</button>
-      <h2 id="signin-title" class="f3 b lh-title mb1" data-signin-title>Sign in to the CMS</h2>
-      <p class="f6 grey-3 mb3" data-signin-description>Use the email address and password from your invitation.</p>
-      <div class="signin-field" data-signin-email-field>
-        <label for="signin-email" class="f6 b db mb1">Email</label>
-        <input id="signin-email" name="email" type="email" autocomplete="username" required class="signin-input">
-      </div>
-      <div class="signin-field">
-        <label for="signin-password" class="f6 b db mb1" data-signin-password-label>Password</label>
-        <input id="signin-password" name="password" type="password" autocomplete="current-password" class="signin-input">
-      </div>
-      <p class="signin-error" data-signin-error role="alert" hidden></p>
-      <p class="signin-message" data-signin-message role="status" hidden></p>
-      <button type="submit" class="btn signin-submit" data-signin-submit>Sign in</button>
-      <div class="signin-links" data-signin-links>
-        <button type="button" class="signin-link" data-signin-forgot>Forgot password?</button>
-      </div>
-      <p class="f7 grey-3 mt3 mb0" data-signin-note>Access is invitation only. Ask an administrator to send you a Netlify Identity invite.</p>
-    </form>
-  </dialog>
 </footer>

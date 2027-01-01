@@ -19,8 +19,8 @@
   "phone": "(773) 805-4325",
   "phoneHref": "tel:+17738054325",
   "email": "info@enlastablas.org",
-  "hours": "TODO_CONTENT(studio-hours)",
-  "sponsors": "TODO_CONTENT(sponsors)",
+  "hours": "",
+  "sponsors": "",
   "socials": [
     {
       "name": "Facebook",
@@ -46,25 +46,29 @@
   "donate": {
     "provider": "Network for Good",
     "projectId": "53435",
-    "url": "https://npo.networkforgood.org/Donate/MakeDonation.aspx?projectId=53435",
-    "note": "Temporary fallback for Network for Good project 53435; TODO_CONTENT(donation-endpoint) pending confirmation of replacement.",
+    "donateUrl": "https://npo.networkforgood.org/Donate/MakeDonation.aspx?projectId=53435",
     "amounts": [
       {
         "amount": 35,
-        "label": "One class"
+        "label": "One class",
+        "labelEs": "una clase"
       },
       {
         "amount": 175,
-        "label": "One session"
+        "label": "One session",
+        "labelEs": "una sesión completa"
       },
       {
         "amount": 420,
-        "label": "Scholarship"
+        "label": "Scholarship",
+        "labelEs": "una beca"
       }
     ]
   },
   "testimonial": {
     "quote": "En Las Tablas Performing Arts has helped my kids in many aspects—socially, artistically, and mentally. Their confidence has grown tremendously as well.",
-    "author": "Elena, Parent"
+    "author": "Elena, Parent",
+    "quoteEs": "En Las Tablas Performing Arts ha ayudado a mis hijos en muchos aspectos: socialmente, artísticamente y emocionalmente. Su confianza ha crecido muchísimo.",
+    "authorEs": "Elena, madre de familia"
   }
 }

@@ -1,13 +1,53 @@
+{{ $isEs := eq site.Language.Lang "es" }}
+{{ $pricing := site.Data.pricing }}
+{{ $priceLine := printf "$%v %s" $pricing.amount (i18n "per_session") }}
+{{ $ages := slice }}
+{{ $disciplines := slice }}
+{{ range . }}
+  {{ if not (in $ages .ageGroup) }}{{ $ages = $ages | append .ageGroup }}{{ end }}
+  {{ if not (in $disciplines .discipline) }}{{ $disciplines = $disciplines | append .discipline }}{{ end }}
+{{ end }}
+<div class="class-filter" data-class-filter>
+  <div class="filter-group">
+    <span class="filter-label">{{ i18n "filter_age" }}</span>
+    <button type="button" class="filter-chip is-active" data-filter="age" data-value="" aria-pressed="true">{{ i18n "filter_all" }}</button>
+    {{ range $ages }}
+      {{ $label := . }}{{ if $isEs }}{{ range site.Data.classes.classes }}{{ if eq .ageGroup $label }}{{ $label = .ageGroupEs }}{{ end }}{{ end }}{{ end }}
+      <button type="button" class="filter-chip" data-filter="age" data-value="{{ . }}" aria-pressed="false">{{ $label }}</button>
+    {{ end }}
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">{{ i18n "filter_discipline" }}</span>
+    <button type="button" class="filter-chip is-active" data-filter="discipline" data-value="" aria-pressed="true">{{ i18n "filter_all" }}</button>
+    {{ range $disciplines }}
+      {{ $dlabel := . }}
+      {{ if $isEs }}{{ range site.Data.classes.classes }}{{ if eq .discipline $dlabel }}{{ $dlabel = .disciplineEs }}{{ end }}{{ end }}{{ end }}
+      <button type="button" class="filter-chip" data-filter="discipline" data-value="{{ . }}" aria-pressed="false">{{ $dlabel }}</button>
+    {{ end }}
+  </div>
+  <p class="filter-empty" data-filter-empty hidden>{{ if $isEs }}No hay clases que coincidan con este filtro.{{ else }}No classes match this filter.{{ end }}</p>
+</div>
 <div class="class-cards">
   {{ range . }}
   {{ $img := printf "/.netlify/images?url=%s&w=480&fm=avif&q=70" .image }}
-  <article class="class-card">
-    <img src="{{ $img }}" alt="{{ .alt }}" loading="lazy" width="480" height="320">
-    <p class="class-card__eyebrow">{{ .category }} &bull; {{ .audience }}</p>
-    <h3 class="class-card__title"><a href="{{ i18n "path_schedule" }}">{{ .title }}</a></h3>
-    <p>{{ .description }}</p>
-    <p class="class-card__meta">{{ .ages }} &bull; {{ .days }} &bull; {{ .price }} {{ .priceUnit }}</p>
-    <p class="class-card__meta">Instructor: {{ .instructor }}</p>
+  {{ $alt := .alt | default .title }}
+  {{ $cta := printf "%s?class=%s" (i18n "path_contact") .slug }}
+  {{ if $isEs }}{{ $cta = printf "%s&lang=es" $cta }}{{ end }}
+  <article class="class-card" data-age="{{ .ageGroup }}" data-discipline="{{ .discipline }}">
+    <img src="{{ $img }}" alt="{{ $alt }}" loading="lazy" width="480" height="320">
+    <p class="class-card__chips">
+      <span class="chip">{{ if $isEs }}{{ .disciplineEs }}{{ else }}{{ .discipline }}{{ end }}</span>
+      <span class="chip">{{ if $isEs }}{{ .ageGroupEs }}{{ else }}{{ .ageGroup }}{{ end }}</span>
+    </p>
+    <h3 class="class-card__title">{{ .title }}</h3>
+    {{ if not $isEs }}{{ with .description }}<p>{{ . }}</p>{{ end }}{{ end }}
+    <p class="class-card__meta">
+      <span>{{ i18n "card_ages" }}: {{ if $isEs }}{{ .ageGroupEs }}{{ else }}{{ .ages }}{{ end }}</span>
+      <span>{{ i18n "card_session" }}: {{ $priceLine }}</span>
+      {{ if $isEs }}<span>{{ i18n "call_days" }}</span>{{ else if .days }}<span>{{ .days }}</span>{{ else }}<span>{{ i18n "call_days" }}</span>{{ end }}
+    </p>
+    {{ if .instructor }}<p class="class-card__meta">{{ i18n "card_instructor" }}: {{ .instructor }}</p>{{ end }}
+    <p><a class="class-card__cta" href="{{ $cta }}">{{ i18n "cta_reserve" }} &rarr;</a></p>
   </article>
   {{ end }}
 </div>

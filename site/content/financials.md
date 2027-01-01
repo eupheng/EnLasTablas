@@ -12,4 +12,4 @@ En Las Tablas Performing Arts, NFP is a tax-exempt 501(c)(3) nonprofit organizat
 - **IRS determination:** 501(c)(3) status; letter available on request from info@enlastablas.org
 - **Annual filings (Form 990EZ):** [View our filings on ProPublica](https://projects.propublica.org/nonprofits/organizations/205008764)
 
-Our most recent available filing is for fiscal year 2022. TODO_CONTENT(financials-fy2023-2024): FY2023 and FY2024 filings to be added once confirmed by the board. Until then this page links to the public ProPublica record rather than showing a blank section.
+Our most recent available filing is for fiscal year 2022.

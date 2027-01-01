@@ -2,10 +2,10 @@
 
 import "./css/main.scss";
 
-import initCalendars from "./js/calendar";
 import initSignIn from "./js/sign-in";
 import initDonate from "./js/donate";
 import initForms from "./js/forms";
+import initClassFilters from "./js/filter";
 
 const mobileMenu = document.querySelector("[data-mobile-menu]");
 const nav = document.querySelector("[data-nav]");
@@ -23,7 +23,7 @@ if (mobileMenu && nav) {
   mobileMenu.addEventListener("click", toggleMobileMenu);
 }
 
-initCalendars();
 initSignIn();
 initDonate();
 initForms();
+initClassFilters();

@@ -12,4 +12,4 @@ En Las Tablas Performing Arts, NFP es una organización sin fines de lucro exent
 - **Determinación del IRS:** estatus 501(c)(3); carta disponible a solicitud en info@enlastablas.org
 - **Informes anuales (Formulario 990EZ):** [Ver informes en ProPublica](https://projects.propublica.org/nonprofits/organizations/205008764)
 
-Nuestro informe más reciente disponible corresponde al año fiscal 2022. TODO_CONTENT(financials-fy2023-2024): añadir los años fiscales 2023 y 2024 cuando la junta los confirme.
+Nuestro informe más reciente disponible corresponde al año fiscal 2022.
